@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Cal+Sans&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+	font-family: "Montserrat";
+}
+
+body {
+	background-color: #101010;
+	color: rgba(255, 255, 255, 0.8);
+}
+
+h1, h2, h3 {
+	font-family: "Cal Sans";
+}
+
+input {
+	background-color: #0c0c0c;
+	border: 0.5px solid #242424;
+	font-size: 18px;
+	padding: 10px;
+	border-radius: 5px;
+}
+
+#head {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: calc(100% - 60px);
+	background-color: transparent;
+	border-bottom: 0.5px solid #242424;
+	padding: 5px;
+	padding-left: 25px;
+	padding-right: 15px;
+}
+#head h1 {
+	font-size: 25px;
+	text-align: left;
+}
+#head input {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	left: 200px;
+	width: calc(100% - 200px - 50px);
+}
+
+#nav {
+	position: fixed;
+	left: 0;
+	top: 77px;
+	height: calc(100% - 77px - 10px);
+	border-right: 0.5px solid #242424;
+	padding-top: 10px;
+}
+#nav button {
+	display: block;
+	background-color: transparent;
+	color: rgba(255, 255, 255, 0.8);
+	border: 0;
+	padding: 10px;
+	padding-left: 25px;
+	padding-right: 35px;
+	padding-bottom: 15px;
+	font-size: 20px;
+	cursor: pointer;
+	width: 100%;
+	text-align: left;
+	transition: 0.1s all;
+	margin-bottom: 10px;
+}
+#nav button i {
+	vertical-align: middle;
+}
+#nav button span {
+	display: inline-block;
+	margin-left: 10px;
+	font-size: 16px;
+	vertical-align: middle;
+}
+#nav button:hover {
+	background-color: rgba(100, 100, 100, 0.1);
+}
+#nav #login {
+	position: absolute;
+	bottom: 10px;
+	margin-bottom: 0;
+}
