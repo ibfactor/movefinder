@@ -3,7 +3,6 @@ import { Router } from "express";
 
 const router = Router();
 
-
 const page = "1";
 
 var pageMovie = page;
@@ -31,7 +30,8 @@ moviesResp.results.forEach((item) => {
 			<div class="m-post">
 				<div class="tools">
 					<p>${item.title}</p>
-					<button> <i class="fas fa-play"></i> </button>
+					<button> <i class="fas fa-play"></i>&nbsp;&nbsp;Play</button>
+					<button> <i class="far fa-bookmark"></i> </button>
 					<button> <i class="fas fa-chevron-down"></i> </button>
 				</div>
 				<div class="bg" style="background-image:url(https://image.tmdb.org/t/p/w500${item.poster_path});"></div>
@@ -39,6 +39,42 @@ moviesResp.results.forEach((item) => {
 		`
 	;
 });
+
+var tvText = "";
+tvResp.results.forEach((item) => {
+	tvText +=
+		`
+			<div class="m-post">
+				<div class="tools">
+					<p>${item.name}</p>
+					<button> <i class="fas fa-play"></i>&nbsp;&nbsp;Play</button>
+					<button> <i class="far fa-bookmark"></i> </button>
+					<button> <i class="fas fa-chevron-down"></i> </button>
+				</div>
+				<div class="bg" style="background-image:url(https://image.tmdb.org/t/p/w500${item.poster_path});"></div>
+			</div>
+		`
+	;
+});
+
+var animeText = "";
+anResp.results.forEach((item) => {
+	animeText +=
+		`
+			<div class="m-post">
+				<div class="tools">
+					<p>${item.name}</p>
+					<button> <i class="fas fa-play"></i>&nbsp;&nbsp;Play</button>
+					<button> <i class="far fa-bookmark"></i> </button>
+					<button> <i class="fas fa-chevron-down"></i> </button>
+				</div>
+				<div class="bg" style="background-image:url(https://image.tmdb.org/t/p/w500${item.poster_path});"></div>
+			</div>
+		`
+	;
+});
+
+const heroElem = moviesResp.results[Math.floor(moviesResp.results.length * Math.random())];
 
 router.get("/", (req, res) => res.send(`
 <!DOCTYPE html>
@@ -59,7 +95,24 @@ router.get("/", (req, res) => res.send(`
 		</div>
 
 		<div id="main">
+			<div id="hero">
+				<div style="background-image:url('https://image.tmdb.org/t/p/w1280${heroElem.backdrop_path}');"></div>
+				<div></div>
+				<div></div>
+				<div></div>
+				<div></div>
+				<h2>${heroElem.title}</h2>
+				<p>${heroElem.overview}</p>
+				<button> <i class="fas fa-play"></i>&nbsp;&nbsp;Play</button>
+				<button> <i class="fas fa-chevron-right"></i> More Info</button>
+			</div>
+
+			<h2>The Latest Movies</h2>
 			${moviesText}
+			<h2>Your Next Binge Watch</h2>
+			${tvText}
+			<h2>Greatest Anime</h2>
+			${animeText}
 		</div>
 	</body>
 </html>
