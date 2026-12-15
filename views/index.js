@@ -3,6 +3,43 @@ import { Router } from "express";
 
 const router = Router();
 
+
+const page = "1";
+
+var pageMovie = page;
+var pageTV = page;
+var pageAnime = page;
+
+var today = new Date();
+var dd = String(today.getDate()).padStart(2, '0');
+var mm = String(today.getMonth() + 1).padStart(2, '0');
+var yyyy = today.getFullYear();
+
+const moviesReq = await fetch("https://api.themoviedb.org/3/discover/movie?include_adult=false&include_video=true&language=en-US&sort_by=popularity.desc&api_key=" + conf.key + "&page=" + pageMovie);
+const moviesResp = await moviesReq.json();
+
+const tvReq = await fetch("https://api.themoviedb.org/3/discover/tv?include_adult=false&include_null_first_air_dates=false&language=en-US&sort_by=popularity.desc&vote_average.gte=8&api_key=" + conf.key + "&page=" + pageTV);
+const tvResp = await tvReq.json();
+
+const anReq = await fetch("https://api.themoviedb.org/3/discover/tv?include_adult=false&include_null_first_air_dates=false&language=en-US&with_genres=16&sort_by=popularity.desc&vote_average.gte=8&first_air_date_year=" + yyyy + "&api_key=" + conf.key + "&page=" + pageAnime);
+const anResp = await anReq.json();
+
+var moviesText = "";
+moviesResp.results.forEach((item) => {
+	moviesText +=
+		`
+			<div class="m-post">
+				<div class="tools">
+					<p>${item.title}</p>
+					<button> <i class="fas fa-play"></i> </button>
+					<button> <i class="fas fa-chevron-down"></i> </button>
+				</div>
+				<div class="bg" style="background-image:url(https://image.tmdb.org/t/p/w500${item.poster_path});"></div>
+			</div>
+		`
+	;
+});
+
 router.get("/", (req, res) => res.send(`
 <!DOCTYPE html>
 <html>
@@ -19,6 +56,10 @@ router.get("/", (req, res) => res.send(`
 			<button> <i class="fas fa-torii-gate"></i> <span>Anime</span></button>
 
 			<button id="login"> <i class="fas fa-arrow-right-to-bracket"></i> <span>Log in</span></button>
+		</div>
+
+		<div id="main">
+			${moviesText}
 		</div>
 	</body>
 </html>

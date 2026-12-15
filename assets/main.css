@@ -19,6 +19,12 @@ input {
 	font-size: 18px;
 	padding: 10px;
 	border-radius: 5px;
+	transition: 0.1s all;
+	outline: 0px solid #242424;
+}
+input:focus {
+	outline: 0;
+	outline: 1px solid #242424;
 }
 
 #head {
@@ -42,7 +48,9 @@ input {
 	transform: translateY(-50%);
 	left: 200px;
 	width: calc(100% - 200px - 50px);
+	color: rgba(255, 255, 255, 0.8);
 }
+
 
 #nav {
 	position: fixed;
@@ -85,3 +93,98 @@ input {
 	bottom: 10px;
 	margin-bottom: 0;
 }
+
+
+#main {
+	position: fixed;
+	left: 178px;
+	top: 77px;
+	width: calc(100% - 178px - 60px);
+	height: calc(100% - 77px - 60px);
+	overflow-y: scroll;
+	padding: 30px;
+}
+
+.m-post {
+	position: relative;
+	width: 160px;
+	aspect-ratio: 500 / 750;
+	cursor: pointer;
+	border-radius: 5px;
+	display: inline-block;
+	margin-right: 10px;
+	margin-bottom: 10px;
+	border: 0.5px solid #242424;
+}
+.m-post .bg {
+	width: 100%;
+	height: 100%;
+	background-size: cover;
+	background-position: center;
+	opacity: 0.8;
+	transition: 0.2s all;
+	border-radius: 5px;
+	position: relative;
+}
+.m-post:hover {
+	z-index: 9;
+}
+.m-post:hover .bg {
+	opacity: 1;
+}
+.m-post .tools {
+	display: block;
+	position: absolute;
+	background-color: #1a1a1a;
+	padding: 10px;
+	width: calc(100% - 20px + 10px);
+	padding: 20px;
+	left: -15px;
+	top: -30px;
+	height: calc(100% + 10px + 10px + 10px);
+	border-radius: 0px;
+	opacity: 0;
+	transition: 0.2s all;
+	box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+}
+.m-post:hover .tools {
+	opacity: 1;
+}
+.m-post button {
+	position: absolute;
+	bottom: 5px;
+	left: 15px;
+	color: white;
+	background-color: rgba(0, 0, 0, 0.3);
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	border: 0;
+	text-align: center;
+	cursor: pointer;
+	border: 1px solid #4a4a4a;
+	transition: 0.2s all;
+}
+.m-post button:nth-last-of-type(1) {
+	left: auto;
+	right: 15px;
+}
+.m-post .tools p {
+	position: absolute;
+	top: -7px;
+	left: 10px;
+	font-size: 13px;
+	width: calc(100% - 20px);
+	height: 15px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.m-post .tools button:nth-of-type(1) {
+	background-color: rgba(255, 255, 255, 0.8);
+	color: black;
+}
+.m-post .tools button:hover {
+	opacity: 0.8;
+}
+
