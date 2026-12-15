@@ -5,6 +5,8 @@ const app = express();
 
 app.use("/assets", express.static("./assets"));
 
+app.use("/api", (await import("./api/main.js")).default);
+
 app.use("/", (await import("./views/index.js")).default);
 
 app.listen(3000, () =>

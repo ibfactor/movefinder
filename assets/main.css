@@ -21,9 +21,9 @@ input {
 	border-radius: 5px;
 	transition: 0.1s all;
 	outline: 0px solid #242424;
+	color: white;
 }
 input:focus {
-	outline: 0;
 	outline: 1px solid #242424;
 }
 
@@ -136,17 +136,24 @@ input:focus {
 .m-post .tools {
 	display: block;
 	position: absolute;
-	background-color: #1a1a1a;
+	/*background-color: #1a1a1a;*/
+	background-color: rgba(0, 0, 0, 0.4);
+	backdrop-filter: blur(0.5px);
 	padding: 10px;
-	width: calc(100% - 20px + 10px);
+	/*width: calc(100% - 20px + 10px);*/
+	width: calc(100% - 40px);
 	padding: 20px;
-	left: -15px;
-	top: -30px;
-	height: calc(100% + 10px + 10px + 10px);
+	/*left: -15px;*/
+	/*top: -30px;*/
+	/* height: calc(100% + 10px + 10px + 10px); */
+	left: 0;
+	top: 0;
+	height: calc(100% - 10px - 30px);
 	border-radius: 0px;
 	opacity: 0;
 	transition: 0.2s all;
 	border-radius: 5px;
+	z-index: 2;
 	box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
 }
 .m-post:hover .tools {
@@ -155,9 +162,9 @@ input:focus {
 .m-post button {
 	position: absolute;
 	bottom: 5px;
-	left: 15px;
+	left: 5px;
 	color: white;
-	background-color: rgba(0, 0, 0, 0.3);
+	background-color: rgba(16, 16, 16, 0.8);
 	width: 30px;
 	height: 30px;
 	border-radius: 50%;
@@ -169,7 +176,7 @@ input:focus {
 }
 .m-post button:nth-last-of-type(1) {
 	left: auto;
-	right: 15px;
+	right: 5px;
 	border-radius: 0 5px 5px 0;
 }
 .m-post .tools p {
@@ -186,7 +193,7 @@ input:focus {
 .m-post .tools button:nth-of-type(1) {
 	background-color: rgba(255, 255, 255, 0.8);
 	color: black;
-	width: 102px;
+	width: 92px;
 	border-radius: 5px 0 0 5px;
 }
 .m-post .tools button:hover {
@@ -194,7 +201,7 @@ input:focus {
 }
 .m-post .tools button:nth-of-type(2) {
 	left: auto;
-	right: 44px;
+	right: 34px;
 	border-radius: 0;
 }
 
@@ -295,4 +302,126 @@ input:focus {
 #nav > button:has(span.active) {
 	background-color: rgba(100, 100, 100, 0.1);
 }
+
+
+
+#login_modal {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	background-color: #0c0c0c;
+	box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+	padding: 30px;
+	border-radius: 5px;
+	padding-top: 10px;
+	width: 500px;
+	opacity: 0;
+	display: none;
+	transition: 0.2s all;
+}
+#login_modal .input-group {
+	width: calc(100% - 20px);
+}
+#login_close {
+	position: absolute;
+	right: 15px;
+	top: 15px;
+	border: 0;
+	background-color: transparent;
+	color: rgba(255, 255, 255, 0.8);
+	font-size: 25px;
+	cursor: pointer;
+}
+#login_modal .input-group:nth-of-type(2) > input, #login_modal .input-group:nth-of-type(3) > input {
+	border-radius: 0 0 0 0;
+}
+#login_modal .input-group > input {
+	margin-bottom: 10px;
+}
+#login_modal .input-group > label, #login_modal .input-group > span {
+	margin-top: -5px;
+}
+
+.input-group {
+	position: relative;
+}
+.input-group label {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	left: 10px;
+	color: #4a4a4a;
+	transition: 0.2s all;
+	font-size: 13px;
+}
+.input-group input {
+	width: 100%;
+	font-size: 15px;
+}
+.input-group:has(input:focus) > label, .input-group:has(input:not(:placeholder-shown)) > label {
+	top: 0px;
+	transform: translateY(0%);
+	background-color: #0c0c0c;
+}
+
+button.input {
+	width: calc(100% + 1px);
+	font-size: 15px;
+	background-color: rgba(20, 20, 20, 1);
+	color: rgba(120, 200, 200, 0.8);
+	border: 0.5px solid #242424;
+	outline: 0px solid #242424;
+	padding: 10px;
+	border-radius: 5px;
+	cursor: pointer;
+	transition: 0.1s all;
+}
+button.input:hover {
+	background-color: rgba(30, 30, 30, 1);
+}
+button.input:focus {
+	outline: 0;
+	outline: 1px solid #242424;
+}
+
+.input-group + button.input {
+	border-radius: 0 0 5px 5px;
+	border-top: 0;
+}
+.input-group > input {
+	border-radius: 5px 5px 0 0;
+}
+.input-group:not(.pass) ~ button.input {
+	filter: grayscale(100%);
+}
+span.pass {
+	color: lightgreen;
+}
+span.fail {
+	color: crimson;
+}
+.input-group.pass span.pass {
+	opacity: 1;
+}
+.input-group.pass span.fail {
+	opacity: 0;
+}
+.input-group span {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	right: -10px;
+	opacity: 0;
+	transition: 0.2s all;
+}
+.input-group.fail span.pass {
+	opacity: 0;
+}
+.input-group.fail span.fail {
+	opacity: 1;
+}
+
+
+
 

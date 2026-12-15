@@ -107,6 +107,20 @@ router.get("/", (req, res) => res.send(`
 			<h2>Greatest Anime</h2>
 			${animeText}
 		</div>
+
+		<div id="login_modal">
+			<button id="login_close">&times;</button>
+			<h2>Log in / Sign up</h2>
+			<div class="input-group">
+				<label for="email">Email</label>
+				<input type="email" id="email" placeholder=" ">
+				<span class="pass"><i class="fas fa-check"></i></span>
+				<span class="fail"><i class="fas fa-times"></i></span>
+			</div>
+			<button class="input" id="continueMail">Continue <i class="fas fa-chevron-right"></i></button>
+		</div>
+
+		<script src="/assets/js/login.js"></script>
 	</body>
 </html>
 `));
