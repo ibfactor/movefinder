@@ -61,6 +61,7 @@ input:focus {
 	padding-top: 10px;
 }
 #nav button {
+	position: relative;
 	display: block;
 	background-color: transparent;
 	color: rgba(255, 255, 255, 0.8);
@@ -199,7 +200,7 @@ input:focus {
 
 #hero {
 	position: relative;
-	padding: 20px;
+	padding: 30px;
 	padding-top: 40px;
 	padding-bottom: 40px;
 }
@@ -282,4 +283,16 @@ input:focus {
 	filter: brightness(0.8);
 }
 
+#nav > button:has(span.active)::after {
+	font: var(--fa-font-solid);
+	content: "\f054";
+	position: absolute;
+	right: 20px;
+	top: calc(50% + 0.5px);
+	font-size: 13px;
+	transform: translateY(-50%);
+}
+#nav > button:has(span.active) {
+	background-color: rgba(100, 100, 100, 0.1);
+}
 

@@ -85,14 +85,7 @@ router.get("/", (req, res) => res.send(`
 	</head>
 	<body>
 		<div id="head"><h1>${conf.site_name}</h1> <input type="text" placeholder="Look up your favourite movie..."></div>
-		<div id="nav">
-			<button> <i class="fas fa-home"></i> <span>Home</span></button>
-			<button> <i class="fas fa-film"></i> <span>Movies</span></button>
-			<button> <i class="fas fa-tv"></i> <span>TV Shows</span></button>
-			<button> <i class="fas fa-torii-gate"></i> <span>Anime</span></button>
-
-			<button id="login"> <i class="fas fa-arrow-right-to-bracket"></i> <span>Log in</span></button>
-		</div>
+		${conf.nav_code.replace("<span>Home", "<span class=\"active\">Home")}
 
 		<div id="main">
 			<div id="hero">
