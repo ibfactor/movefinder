@@ -29,7 +29,7 @@ var moviesText = "";
 moviesResp.results.forEach((item) => {
 	moviesText +=
 		`
-			<div class="m-post">
+			<div class="m-post" data-id="${item.id}" data-type="m">
 				<div class="tools">
 					<p></p>
 					<p>${item.title}</p>
@@ -47,7 +47,7 @@ var tvText = "";
 tvResp.results.forEach((item) => {
 	tvText +=
 		`
-			<div class="m-post">
+			<div class="m-post" data-id="${item.id}" data-type="t">
 				<div class="tools">
 					<p></p>
 					<p>${item.name}</p>
@@ -65,7 +65,7 @@ var animeText = "";
 anResp.results.forEach((item) => {
 	animeText +=
 		`
-			<div class="m-post">
+			<div class="m-post" data-id="${item.id}" data-type="t">
 				<div class="tools">
 					<p></p>
 					<p>${item.name}</p>
@@ -111,6 +111,22 @@ router.get("/", (req, res) => res.send(`
 			${tvText}
 			<h2>Greatest Anime</h2>
 			${animeText}
+
+			<div id="containerOwner">
+				<div id="details_popup">
+					<div>
+						<div></div>
+						<div></div>
+						<h2></h2>
+					</div>
+					<div class="buttons">
+						<button> <i class="fas fa-play"></i>&nbsp;&nbsp;Play</button>
+						<button> <i class="far fa-bookmark"></i></button>
+						<button> <i class="far fa-thumbs-up"></i></button>
+					</div>
+				</div>
+				<div id="overlay"></div>
+			</div>
 		</div>
 
 		<div id="login_modal">
@@ -135,6 +151,7 @@ router.get("/", (req, res) => res.send(`
 
 		<script src="/assets/js/nav.js"></script>
 		<script src="/assets/js/login.js"></script>
+		<script src="/assets/js/poster_expand.js"></script>
 	</body>
 </html>
 `));

@@ -8,6 +8,7 @@ const router = Router();
 router.use(express.json());
 
 router.use("/account", (await import("./account.js")).default);
+router.use("/info", (await import("./info.js")).default);
 
 const validateEmail = (email) => {
   return String(email)
