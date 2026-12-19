@@ -106,11 +106,11 @@ router.get("/", (req, res) => res.send(`
 			</div>
 
 			<h2>The Latest Movies</h2>
-			${moviesText}
+			<div class="m-grid">${moviesText}</div>
 			<h2>Your Next Binge Watch</h2>
-			${tvText}
+			<div class="m-grid">${tvText}</div>
 			<h2>Greatest Anime</h2>
-			${animeText}
+			<div class="m-grid">${animeText}</div>
 
 			<div id="containerOwner">
 				<div id="details_popup">
@@ -135,7 +135,7 @@ router.get("/", (req, res) => res.send(`
 					</div>
 					<div id="belongs_to_collection">
 						<h3></h3>
-						<div></div>
+						<div class="m-grid"></div>
 					</div>
 				</div>
 				<div id="overlay"></div>
@@ -165,6 +165,7 @@ router.get("/", (req, res) => res.send(`
 		<script src="/assets/js/nav.js"></script>
 		<script src="/assets/js/login.js"></script>
 		<script src="/assets/js/poster_expand.js"></script>
+		<script src="/assets/js/render.js"></script>
 	</body>
 </html>
 `));
