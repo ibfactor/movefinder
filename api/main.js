@@ -1,14 +1,13 @@
 import conf from "../conf.json" with { type: "json" };
 import express from "express";
 import { Router } from "express";
-import { Valkeyrie } from "valkeyrie";
 import { createHash } from "node:crypto";
-
-const db = await Valkeyrie.open("./users.db");
+import db from "./db.js";
 
 const router = Router();
-
 router.use(express.json());
+
+router.use("/account", (await import("./account.js")).default);
 
 const validateEmail = (email) => {
   return String(email)
@@ -146,6 +145,42 @@ router.post("/log_in", async (req, res) => {
 			res.send({
 				success: true,
 				msg: "Logged in successfully. Redirecting..."
+			});
+		}
+	}
+	catch (err) {
+		res.send({
+			success: false,
+			msg: "An unexpected error occured, try again later."
+		});
+	}
+});
+
+router.post("/get_userdata", async (req, res) => {
+	const { email, password } = req.body;
+	try {
+		const user = await db.get(["emails", email.toLowerCase().trim()]);
+		if (!user.value) {
+			res.send({
+				success: false,
+				msg: "Incorrect email or password."
+			});
+		}
+		else {
+			const hashedPassword = createHash("sha256").update(password).digest("hex");
+			const actualPassword = user.value.password;
+
+			if (hashedPassword != actualPassword) {
+				res.send({
+					success: false,
+					msg: "Incorrect email or password."
+				});
+				return;
+			}
+
+			res.send({
+				success: true,
+				msg: user.value
 			});
 		}
 	}

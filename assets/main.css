@@ -463,3 +463,90 @@ span.fail {
 	margin: 0;
 	font-weight: 600;
 }
+
+
+
+.profile_poster {
+	height: 200px;
+}
+.profile_poster p {
+	position: absolute;
+	bottom: -120px;
+	padding-left: 0px;
+	margin-left: -20px;
+}
+.profile_poster img {
+	width: 100px;
+	background-color: transparent;
+	border-radius: 5px;
+}
+.welcomer {
+	padding-left: 30px;
+	margin-top: 0;
+	position: relative;
+	z-index: 2;
+}
+
+textarea.welcomer {
+	padding: 10px;
+	max-width: calc(100% - 70px);
+	min-width: calc(100% - 70px);
+	field-sizing: content;
+	background-color: #242424;
+	margin-left: 30px;
+	border: 0.5px dashed #4a4a4a;
+	border-radius: 3px;
+	color: white;
+	outline: 1px solid transparent;
+	transition: 0.2s all;
+}
+textarea.welcomer:hover, textarea.welcomer:focus {
+	outline: 1px solid #4a4a4a;
+}
+.textarea_options {
+	display: none;
+	font-size: 13px;
+	width: calc(100% - 50px);
+	padding-top: 5px;
+}
+textarea.welcomer:focus + .textarea_options, .textarea_options:hover {
+	display: block;
+}
+.textarea_options > span {
+	float: right;
+}
+.textarea_options button {
+	background-color: rgba(16, 16, 16, 0.8);
+	color: white;
+	border-radius: 10px;
+	border: 0;
+	text-align: center;
+	cursor: pointer;
+	border: 1px solid #4a4a4a;
+	transition: 0.2s all;
+	padding: 5px;
+	padding-left: 8px;
+	padding-right: 8px;
+}
+.textarea_options button:nth-of-type(1) {
+	background-color: rgba(255, 255, 255, 0.8);
+	color: black;
+}
+.textarea_options button:hover {
+	opacity: 0.8;
+}
+
+#login img {
+	width: 40px;
+	position: absolute;
+	left: 10px;
+	top: 1.5px;
+}
+#login img + span {
+	margin-left: 25px;
+	width: 100%;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+

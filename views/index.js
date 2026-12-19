@@ -3,6 +3,8 @@ import { Router } from "express";
 
 const router = Router();
 
+router.use("/account", (await import("./account.js")).default);
+
 const page = "1";
 
 var pageMovie = page;

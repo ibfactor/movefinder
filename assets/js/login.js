@@ -87,12 +87,24 @@ document.getElementById("login_close").addEventListener("click", () => {
 	}, 200);
 });
 
-document.getElementById("login").addEventListener("click", () => {
-	document.getElementById("login_modal").style.display = "block";
-	setTimeout(() => {
-		document.getElementById("login_modal").style.opacity = "1";
-	}, 200);
-});
+if (localStorage.getItem("mf-user")) {
+	const username_var = localStorage.getItem("mf-user");
+
+	document.getElementById("login").innerHTML = `<img src="https://api.dicebear.com/11.x/lorelei/svg?seed=${username_var}&tags=mood:positive&hairColor=7a3b2e"> <span></span>`;
+	document.getElementById("login").children[1].innerText = username_var;
+
+	document.getElementById("login").addEventListener("click", () => {
+		location.href = "/account";
+	});
+}
+else {
+	document.getElementById("login").addEventListener("click", () => {
+		document.getElementById("login_modal").style.display = "block";
+		setTimeout(() => {
+			document.getElementById("login_modal").style.opacity = "1";
+		}, 200);
+	});
+}
 
 document.getElementById("continueMail").addEventListener("click", async () => {
 	if (document.getElementById("continueMail").innerHTML.includes("Sign up")) {
