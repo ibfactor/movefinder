@@ -128,6 +128,15 @@ router.get("/", (req, res) => res.send(`
 
 						<button id="muteBtn"><i class="fas fa-volume"></i></button>
 					</div>
+					<div id="content">
+						<p id="tags"><span></span> <span></span> <span></span></p>
+						<p id="genres"><span>Genres:</span></p>
+						<p id="overview"></p>
+					</div>
+					<div id="belongs_to_collection">
+						<h3></h3>
+						<div></div>
+					</div>
 				</div>
 				<div id="overlay"></div>
 			</div>

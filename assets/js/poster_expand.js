@@ -2,6 +2,18 @@ const trailerFrame = document.querySelector("#details_popup > div > div > iframe
 const trailerEmptyPage = `data:text/html;base64,PCFET0NUWVBFIGh0bWw+PGh0bWw+PGhlYWQ+PHN0eWxlPmh0bWwsYm9keXtiYWNrZ3JvdW5kOnRyYW5zcGFyZW50O21hcmdpbjowfTwvc3R5bGU+PC9oZWFkPjxib2R5PjwvYm9keT48L2h0bWw+`;
 let alreadyRunning = false;
 
+function runtimeToHuman(minutes) {
+	const hours = Math.floor(minutes / 60);
+	const mins = Math.round(minutes % 60);
+
+	if (mins == 60) {
+		mins = 0;
+		hours += 1;
+	}
+
+	return hours + "h " + mins + "m";
+}
+
 async function getMovieData(id) {
 	if (alreadyRunning) return;
 	alreadyRunning = true;
@@ -31,6 +43,69 @@ async function getMovieData(id) {
 			document.getElementById("details_popup").children[0].children[2].innerHTML = `<img src="https://image.tmdb.org/t/p/w500${image.file_path}">`;
 		}
 	});
+
+	document.getElementById("tags").children[0].innerText = movie.release_date.split("-")[0];
+
+	document.getElementById("tags").children[1].innerText = runtimeToHuman(movie.runtime);
+
+	document.getElementById("tags").children[2].innerHTML = `<i class="fa-brands fa-imdb"></i> ` + (Math.round(movie.vote_average * 100) / 100).toFixed(2);
+
+	document.getElementById("overview").innerText = movie.overview;
+
+	document.getElementById("belongs_to_collection").style.display = "none";
+	if (movie.belongs_to_collection) {
+		document.getElementById("belongs_to_collection").style.display = "block";
+		document.getElementById("belongs_to_collection").children[0].innerText = "Belongs to " + movie.belongs_to_collection.name;
+		if (!movie.belongs_to_collection.name.toLowerCase().startsWith("the")) {
+			document.getElementById("belongs_to_collection").children[0].innerText = "Belongs to the " + movie.belongs_to_collection.name;
+		}
+
+		const related = movie.collection_data;
+
+		document.getElementById("belongs_to_collection").children[1].innerHTML = "";
+		related.forEach((item) => {
+			if (item.media_type == "movie") {
+				document.getElementById("belongs_to_collection").children[1].innerHTML +=
+					`
+						<div class="m-post" data-id="${item.id}" data-type="m" onclick="getMovieData('${item.id}')">
+							<div class="tools">
+								<p></p>
+								<p>${item.title}</p>
+								<button> <i class="fas fa-play"></i>&nbsp;&nbsp;Play</button>
+								<button> <i class="far fa-bookmark"></i> </button>
+								<button> <i class="fas fa-chevron-down"></i> </button>
+							</div>
+							<div class="bg" style="background-image:url(https://image.tmdb.org/t/p/w500${item.poster_path});"></div>
+						</div>
+					`
+				;
+			}
+			else if (item.media_type == "tv") {
+				document.getElementById("belongs_to_collection").children[1].innerHTML +=
+					`
+						<div class="m-post" data-id="${item.id}" data-type="t" onclick="getTVData('${item.id}')">
+							<div class="tools">
+								<p></p>
+								<p>${item.name}</p>
+								<button> <i class="fas fa-play"></i>&nbsp;&nbsp;Play</button>
+								<button> <i class="far fa-bookmark"></i> </button>
+								<button> <i class="fas fa-chevron-down"></i> </button>
+							</div>
+							<div class="bg" style="background-image:url(https://image.tmdb.org/t/p/w500${item.poster_path});"></div>
+						</div>
+					`
+				;
+			}
+		});
+	}
+
+	var genresText = "";
+
+	movie.genres.forEach((genre) => {
+		genresText += genre.name + ", ";
+	});
+
+	document.getElementById("genres").innerHTML = `<span>Genres:</span> ${genresText.slice(0, -2)}`;
 
 	for (var i = 0; i < movie.videos.results.length; i++) {
 		const video = movie.videos.results[i];
@@ -91,6 +166,32 @@ async function getTVData(id) {
 	});
 
 
+	document.getElementById("tags").children[0].innerText = movie.first_air_date.split("-")[0];
+	if (movie.status == "Ended" || movie.status == "Cancelled" || movie.status == "Returning Series") {
+		if (movie.first_air_date.split("-")[0] != movie.last_air_date.split("-")[0]) {
+			document.getElementById("tags").children[0].innerText = movie.first_air_date.split("-")[0] + "-" + movie.last_air_date.split("-")[0];
+		}
+	}
+	else if (movie.status != "Planned" && movie.status != "In Production") {
+		document.getElementById("tags").children[0].innerText = movie.first_air_date.split("-")[0] + "-(present)";
+	}
+
+	// document.getElementById("tags").children[1].innerText = runtimeToHuman(mov);
+
+	document.getElementById("tags").children[2].innerHTML = `<i class="fa-brands fa-imdb"></i> ` + (Math.round(movie.vote_average * 100) / 100).toFixed(2);
+
+	document.getElementById("overview").innerText = movie.overview;
+
+
+	var genresText = "";
+
+	movie.genres.forEach((genre) => {
+		genresText += genre.name + ", ";
+	});
+
+	document.getElementById("genres").innerHTML = `<span>Genres:</span> ${genresText.slice(0, -2)}`;
+
+
 	for (var i = 0; i < movie.videos.results.length; i++) {
 		const video = movie.videos.results[i];
 		if (!video.official) continue;
@@ -101,7 +202,6 @@ async function getTVData(id) {
 		const f2 = await f1.json();
 
 		if (f1.status != 404) {
-			trailerFrame = document.querySelector("#details_popup > div > div > iframe");
 			trailerFrame.addEventListener("load", () => {
 				trailerFrame.style.opacity = 1;
 				trailerFrame.contentWindow.postMessage(

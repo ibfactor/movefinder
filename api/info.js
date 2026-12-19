@@ -14,6 +14,13 @@ router.get("/movie_data", async (req, res) => {
 		const f1 = await fetch("https://api.themoviedb.org/3/movie/" + req.query.id + "?append_to_response=images,videos&api_key=" + conf.key);
 		const f2 = await f1.json();
 
+		if (f2.belongs_to_collection) {
+			var f3 = await fetch("https://api.themoviedb.org/3/collection/" + f2.belongs_to_collection.id + "?append_to_response=images,videos&api_key=" + conf.key);
+			var f4 = await f3.json();
+		}
+
+		f2.collection_data = f4.parts;
+
 		res.send({
 			success: true,
 			msg: f2
