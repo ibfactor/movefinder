@@ -13,7 +13,42 @@ async function getMovieData(id) {
 
 	document.getElementById("details_popup").classList.add("show_details");
 	document.getElementById("details_popup").children[0].children[0].style.backgroundImage = "url('https://image.tmdb.org/t/p/w1280" + movie.backdrop_path + "')";
-	document.getElementById("details_popup").children[0].children[2].innerHTML = `<img src="https://image.tmdb.org/t/p/w500${movie.images.logos[0].file_path}">`;
+
+	stopFindingImages = false;
+	movie.images.logos.forEach((image) => {
+		if (stopFindingImages) return;
+		if (image.iso_639_1 == "en") {
+			stopFindingImages = true;
+			document.getElementById("details_popup").children[0].children[2].innerHTML = `<img src="https://image.tmdb.org/t/p/w500${image.file_path}">`;
+		}
+	});
+
+	for (var i = 0; i < movie.videos.results.length; i++) {
+		const video = movie.videos.results[i];
+		if (!video.official) continue;
+		if (video.site.toLowerCase() != "youtube") continue;
+		if (video.type != "Trailer") continue;
+
+		const f1 = await fetch("https://www.youtube.com/oembed?format=json&url=http://www.youtube.com/watch?v=" + video.key);
+		const f2 = await f1.json();
+
+		if (f1.status != 404) {
+			trailerFrame = document.querySelector("#details_popup > div > div > iframe");
+			trailerFrame.addEventListener("load", () => {
+				trailerFrame.style.opacity = 1;
+				trailerFrame.contentWindow.postMessage(
+					JSON.stringify({
+					  event: "command",
+					  func: "unMute",
+					  args: []
+					}),
+					"https://www.youtube.com"
+				);
+			});
+			trailerFrame.src = "https://www.youtube.com/embed/" + video.key + "?autoplay=1&mute=1&controls=0&playsinline=1&enablejsapi=1&t=20";
+			break;
+		}
+	}
 }
 
 async function getTVData(id) {
@@ -31,7 +66,44 @@ async function getTVData(id) {
 
 	document.getElementById("details_popup").classList.add("show_details");
 	document.getElementById("details_popup").children[0].children[0].style.backgroundImage = "url('https://image.tmdb.org/t/p/w1280" + movie.backdrop_path + "')";
-	document.getElementById("details_popup").children[0].children[2].innerHTML = `<img src="https://image.tmdb.org/t/p/w500${movie.images.logos[0].file_path}">`;
+
+	stopFindingImages = false;
+	movie.images.logos.forEach((image) => {
+		if (stopFindingImages) return;
+		if (image.iso_639_1 == "en") {
+			stopFindingImages = true;
+			document.getElementById("details_popup").children[0].children[2].innerHTML = `<img src="https://image.tmdb.org/t/p/w500${image.file_path}">`;
+		}
+	});
+
+
+	for (var i = 0; i < movie.videos.results.length; i++) {
+		const video = movie.videos.results[i];
+		if (!video.official) continue;
+		if (video.site.toLowerCase() != "youtube") continue;
+		if (video.type != "Trailer") continue;
+
+		const f1 = await fetch("https://www.youtube.com/oembed?format=json&url=http://www.youtube.com/watch?v=" + video.key);
+		const f2 = await f1.json();
+
+		if (f1.status != 404) {
+			trailerFrame = document.querySelector("#details_popup > div > div > iframe");
+			trailerFrame.addEventListener("load", () => {
+				trailerFrame.style.opacity = 1;
+				trailerFrame.contentWindow.postMessage(
+					JSON.stringify({
+					  event: "command",
+					  func: "unMute",
+					  args: []
+					}),
+					"https://www.youtube.com"
+				);
+			});
+			trailerFrame.src = "https://www.youtube.com/embed/" + video.key + "?autoplay=1&mute=1&controls=0&playsinline=1&enablejsapi=1&t=20";
+			break;
+		}
+	}
+
 }
 
 
