@@ -12,7 +12,7 @@ router.get("/", (req, res) => res.send(`
 	</head>
 	<body>
 		<div id="head"><h1>${conf.site_name}</h1> <input type="text" placeholder="Look up your favourite movie..."></div>
-		${conf.nav_code.replace("<span>Home", "<span class=\"active\">Home")}
+		${conf.nav_code.replace("<span>Log in", "<span class=\"active\">Log in")}
 
 		<div id="main">
 			<div id="hero" class="profile_poster">
@@ -33,6 +33,7 @@ router.get("/", (req, res) => res.send(`
 			<div class="textarea_options welcomer"> <button id="saveBio"><i class="fas fa-floppy-disk"></i> Save</button> <button id="revert"><i class="fas fa-arrow-rotate-left"></i> Revert</button> <span><span id="word_count">0</span>/150 words</span></div>
 		</div>
 
+		<script src="/assets/js/nav.js"></script>
 		<script src="/assets/js/account.js"></script>
 	</body>
 </html>

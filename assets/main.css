@@ -190,6 +190,14 @@ input:focus {
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
+.m-post .tools p:nth-of-type(1) {
+	background: linear-gradient(360deg,rgba(16, 16, 16, 0.9) 0%, rgba(16, 16, 16, 0.75) 25%, rgba(16, 16, 16, 0.5) 50%, rgba(16, 16, 16, 0.25) 75%, rgba(16, 16, 16, 0) 100%);
+	transform: rotate(180deg);
+	width: 100%;
+	left: 0;
+	top: -15px;
+	height: 30px;
+}
 .m-post .tools button:nth-of-type(1) {
 	background-color: rgba(255, 255, 255, 0.8);
 	color: black;
@@ -537,16 +545,21 @@ textarea.welcomer:focus + .textarea_options, .textarea_options:hover {
 }
 
 #login img {
-	width: 40px;
+	width: 35px;
 	position: absolute;
 	left: 10px;
-	top: 1.5px;
+	top: 7px;
 }
 #login img + span {
-	margin-left: 25px;
-	width: 100%;
+	margin-left: 20px;
+	width: calc(100% - 20px);
 	overflow: hidden;
 	white-space: nowrap;
 	text-overflow: ellipsis;
+	margin-top: 1px;
+	vertical-align: middle;
+	display: inline-block;
+	text-align: center;
 }
+
 

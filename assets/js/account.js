@@ -21,7 +21,7 @@ async function getAccountDetails() {
 		localStorage.setItem("mf-user", f2.msg.username);
 	}
 
-	document.getElementById("login").innerHTML = `<img src="https://api.dicebear.com/11.x/lorelei/svg?seed=${f2.msg.username}&tags=mood:positive&hairColor=7a3b2e"> <span></span>`;
+	document.getElementById("login").innerHTML = `<img src="https://api.dicebear.com/11.x/lorelei/svg?seed=${f2.msg.username}&tags=mood:positive&hairColor=7a3b2e"> <span class="active"></span>`;
 	document.getElementById("login").children[1].innerText = f2.msg.username;
 	document.getElementById("profile_picture").src = `https://api.dicebear.com/11.x/lorelei/svg?seed=${f2.msg.username}&tags=mood:positive&hairColor=7a3b2e`;
 	document.getElementById("username_holder").innerText = "@" + f2.msg.username;

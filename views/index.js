@@ -31,6 +31,7 @@ moviesResp.results.forEach((item) => {
 		`
 			<div class="m-post">
 				<div class="tools">
+					<p></p>
 					<p>${item.title}</p>
 					<button> <i class="fas fa-play"></i>&nbsp;&nbsp;Play</button>
 					<button> <i class="far fa-bookmark"></i> </button>
@@ -48,6 +49,7 @@ tvResp.results.forEach((item) => {
 		`
 			<div class="m-post">
 				<div class="tools">
+					<p></p>
 					<p>${item.name}</p>
 					<button> <i class="fas fa-play"></i>&nbsp;&nbsp;Play</button>
 					<button> <i class="far fa-bookmark"></i> </button>
@@ -65,6 +67,7 @@ anResp.results.forEach((item) => {
 		`
 			<div class="m-post">
 				<div class="tools">
+					<p></p>
 					<p>${item.name}</p>
 					<button> <i class="fas fa-play"></i>&nbsp;&nbsp;Play</button>
 					<button> <i class="far fa-bookmark"></i> </button>
@@ -130,6 +133,7 @@ router.get("/", (req, res) => res.send(`
 			<button class="input" id="continueMail">Continue <i class="fas fa-chevron-right"></i></button>
 		</div>
 
+		<script src="/assets/js/nav.js"></script>
 		<script src="/assets/js/login.js"></script>
 	</body>
 </html>
