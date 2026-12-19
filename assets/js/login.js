@@ -95,20 +95,94 @@ document.getElementById("login").addEventListener("click", () => {
 });
 
 document.getElementById("continueMail").addEventListener("click", async () => {
-	if (document.getElementById("email").parentElement.classList.contains("pass")) {
+	if (document.getElementById("continueMail").innerHTML.includes("Sign up")) {
+		document.getElementById("continueMail").setAttribute("disabled", "disabled");
+		if (document.getElementById("email").parentElement.classList.contains("pass") && document.getElementById("password").parentElement.classList.contains("pass") && document.getElementById("username").parentElement.classList.contains("pass")) {
+			const f1 = await fetch("/api/sign_up", {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json"
+				},
+				body: JSON.stringify({
+					email: document.getElementById("email").value,
+					username: document.getElementById("username").value,
+					password: document.getElementById("password").value
+				})
+			});
+			const f2 = await f1.json();
+
+			if (!f2.success) {
+				document.getElementById("login_status").querySelector(".warn span").innerText = f2.msg;
+				document.getElementById("login_status").classList.add("failure");
+				document.getElementById("login_status").classList.remove("successful");
+			}
+			else {
+				document.getElementById("login_status").querySelector(".success span").innerText = f2.msg;
+				document.getElementById("login_status").classList.add("successful");
+				document.getElementById("login_status").classList.remove("failure");
+			}
+			document.getElementById("continueMail").removeAttribute("disabled");
+		}
+	}
+	else if (document.getElementById("continueMail").innerHTML.includes("Log in")) {
+		document.getElementById("continueMail").setAttribute("disabled", "disabled");
+		if (document.getElementById("email").parentElement.classList.contains("pass") && document.getElementById("password").parentElement.classList.contains("pass")) {
+			const f1 = await fetch("/api/log_in", {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json"
+				},
+				body: JSON.stringify({
+					email: document.getElementById("email").value,
+					password: document.getElementById("password").value
+				})
+			});
+			const f2 = await f1.json();
+
+			if (!f2.success) {
+				document.getElementById("login_status").querySelector(".warn span").innerText = f2.msg;
+				document.getElementById("login_status").classList.add("failure");
+				document.getElementById("login_status").classList.remove("successful");
+			}
+			else {
+				document.getElementById("login_status").querySelector(".success span").innerText = f2.msg;
+				document.getElementById("login_status").classList.add("successful");
+				document.getElementById("login_status").classList.remove("failure");
+
+				localStorage.setItem("mf-username", document.getElementById("email").value);
+				localStorage.setItem("mf-password", document.getElementById("password").value);
+				setTimeout(() => {
+					location.href = "/account";
+				}, 2000);
+			}
+			document.getElementById("continueMail").removeAttribute("disabled");
+		}
+
+	}
+
+	else if (document.getElementById("email").parentElement.classList.contains("pass")) {
 		document.getElementById("continueMail").setAttribute("disabled", "disabled");
 		
 		const f1 = await fetch("/api/email_validation?email=" + encodeURIComponent(document.getElementById("email").value));
 		const f2 = await f1.json();
 
-		if (!f2.success) {
-			document.getElementById("continueMail").removeAttribute("disabled");
-			return;
-		}
+		document.getElementById("continueMail").removeAttribute("disabled");
+
+		if (!f2.success) return;
 
 		if (f2.status) {
 			document.querySelector("#login_modal > h2").innerText = "Welcome back!";
 			document.getElementById("continueMail").innerHTML = `Log in <i class="fas fa-chevron-right"></i>`;
+
+			const passElem = document.createElement("div");
+			passElem.classList.add("input-group");
+			passElem.innerHTML = `<label for="password">Password</label>
+				<input type="password" id="password" placeholder=" ">
+				<span class="pass"><i class="fas fa-check"></i></span>
+				<span class="fail"><i class="fas fa-times"></i></span>`;
+			document.getElementById("email").parentElement.after(passElem);
+			document.getElementById("email").setAttribute("readonly", "readonly");
+			startPasswordValidation();
 		}
 		else {
 			document.querySelector("#login_modal > h2").innerText = "Create a new account";

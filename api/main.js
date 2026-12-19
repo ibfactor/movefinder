@@ -1,16 +1,35 @@
 import conf from "../conf.json" with { type: "json" };
+import express from "express";
 import { Router } from "express";
 import { Valkeyrie } from "valkeyrie";
+import { createHash } from "node:crypto";
 
 const db = await Valkeyrie.open("./users.db");
 
 const router = Router();
 
-const page = "1";
+router.use(express.json());
+
+const validateEmail = (email) => {
+  return String(email)
+    .toLowerCase()
+    .match(
+      /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+    );
+};
+
+const validateUsername = (username) => {
+  return String(username)
+    .match(/^[a-zA-Z0-9_]{3,20}$/);
+};
+
+const validatePassword = (password) => {
+	return typeof password == "string" && password.length >= 3;
+};
 
 router.get("/email_validation", async (req, res) => {
 	try {
-		const user = await db.get(["emails", req.query.email]);
+		const user = await db.get(["emails", req.query.email.toLowerCase().trim()]);
 		if (user.value) {
 			res.send({
 				success: true,
@@ -30,5 +49,113 @@ router.get("/email_validation", async (req, res) => {
 		});
 	}
 });
+
+router.post("/sign_up", async (req, res) => {
+	const { username, email, password } = req.body;
+	try {
+		const user = await db.get(["emails", email.toLowerCase().trim()]);
+		const usernameExists = await db.get(["usernames", username.toLowerCase().trim()]);
+		if (user.value) {
+			res.send({
+				success: false,
+				msg: "An account with this email already exists. Log in instead?"
+			});
+		}
+		else if (usernameExists.value) {
+			res.send({
+				success: false,
+				msg: "This username is already taken."
+			});
+		}
+		else {
+			if (!validateUsername(username)) {
+				res.send({
+					success: false,
+					msg: "Your username is invalid."
+				});
+				return;
+			}
+			else if (!validateEmail(email)) {
+				res.send({
+					success: false,
+					msg: "Your email is invalid."
+				});
+				return;
+			}
+			else if (!validatePassword(password)) {
+				res.send({
+					success: false,
+					msg: "Your password is invalid."
+				});
+				return;
+			}
+
+			const hashedPassword = createHash("sha256").update(password).digest("hex");
+
+			await db.set(["emails", email.toLowerCase().trim()], {
+			  username: username.toLowerCase().trim(),
+			  password: hashedPassword,
+			  profile_banner: "",
+			  profile_picture: "",
+			  watch_history_movie: [],
+			  watch_history_tv: [],
+			  watch_list: []
+			});
+
+			await db.set(["usernames", username.toLowerCase().trim()], {
+			  email: email.toLowerCase().trim()
+			});
+
+			res.send({
+				success: true,
+				msg: "Account created successfully. Please log in."
+			});
+		}
+	}
+	catch (err) {
+		res.send({
+			success: false,
+			msg: "An unexpected error occured, try again later."
+		});
+	}
+});
+
+
+router.post("/log_in", async (req, res) => {
+	const { email, password } = req.body;
+	try {
+		const user = await db.get(["emails", email.toLowerCase().trim()]);
+		if (!user.value) {
+			res.send({
+				success: false,
+				msg: "Incorrect email or password."
+			});
+		}
+		else {
+			const hashedPassword = createHash("sha256").update(password).digest("hex");
+			const actualPassword = user.value.password;
+
+			if (hashedPassword != actualPassword) {
+				res.send({
+					success: false,
+					msg: "Incorrect email or password."
+				});
+				return;
+			}
+
+			res.send({
+				success: true,
+				msg: "Logged in successfully. Redirecting..."
+			});
+		}
+	}
+	catch (err) {
+		res.send({
+			success: false,
+			msg: "An unexpected error occured, try again later."
+		});
+	}
+});
+
 
 export default router;

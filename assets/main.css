@@ -424,4 +424,42 @@ span.fail {
 
 
 
-
+.warn {
+	color: rgba(220, 20, 60, 0.8);
+	border: 0px solid rgba(220, 20, 60, 0.8);
+	border-radius: 5px;
+	margin-bottom: 0px;
+	height: 0px;
+	overflow: hidden;
+	white-space: nowrap;
+	padding: 0px;
+	transition: 0.2s all;
+}
+.success {
+	color: rgba(144, 238, 144, 0.8);
+	border: 0px solid rgba(144, 238, 144, 0.8);
+	border-radius: 5px;
+	margin-bottom: 0px;
+	height: 0px;
+	overflow: hidden;
+	white-space: nowrap;
+	padding: 0px;
+	transition: 0.2s all;
+}
+.form-status.successful .success {
+	border: 1px solid rgba(144, 238, 144, 0.8);
+	padding: 5px;
+	margin-bottom: 10px;
+	height: 17px;
+}
+.form-status.failure .warn {
+	border: 1px solid rgba(220, 20, 60, 0.8);
+	padding: 5px;
+	margin-bottom: 10px;
+	height: 17px;
+}
+.warn h5, .success h5 {
+	padding: 0;
+	margin: 0;
+	font-weight: 600;
+}

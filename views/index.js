@@ -111,6 +111,14 @@ router.get("/", (req, res) => res.send(`
 		<div id="login_modal">
 			<button id="login_close">&times;</button>
 			<h2>Log in / Sign up</h2>
+			<div class="form-status" id="login_status">
+				<div class="warn">
+					<h5><i class="fas fa-triangle-exclamation"></i> <span></span></h5>
+				</div>
+				<div class="success">
+					<h5><i class="fas fa-check"></i> <span></span></h5>
+				</div>
+			</div>
 			<div class="input-group">
 				<label for="email">Email</label>
 				<input type="email" id="email" placeholder=" ">
