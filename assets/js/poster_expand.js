@@ -1,6 +1,15 @@
+const trailerFrame = document.querySelector("#details_popup > div > div > iframe");
+const trailerEmptyPage = `data:text/html;base64,PCFET0NUWVBFIGh0bWw+PGh0bWw+PGhlYWQ+PHN0eWxlPmh0bWwsYm9keXtiYWNrZ3JvdW5kOnRyYW5zcGFyZW50O21hcmdpbjowfTwvc3R5bGU+PC9oZWFkPjxib2R5PjwvYm9keT48L2h0bWw+`;
+let alreadyRunning = false;
+
 async function getMovieData(id) {
+	if (alreadyRunning) return;
+	alreadyRunning = true;
+
 	const f1 = await fetch("/api/info/movie_data?id=" + id);
 	const f2 = await f1.json();
+
+	alreadyRunning = false;
 
 	if (!f2.success) {
 		setTimeout(() => {
@@ -33,7 +42,6 @@ async function getMovieData(id) {
 		const f2 = await f1.json();
 
 		if (f1.status != 404) {
-			trailerFrame = document.querySelector("#details_popup > div > div > iframe");
 			trailerFrame.addEventListener("load", () => {
 				trailerFrame.style.opacity = 1;
 				trailerFrame.contentWindow.postMessage(
@@ -51,9 +59,15 @@ async function getMovieData(id) {
 	}
 }
 
+
 async function getTVData(id) {
+	if (alreadyRunning) return;
+	alreadyRunning = true;
+
 	const f1 = await fetch("/api/info/tv_data?id=" + id);
 	const f2 = await f1.json();
+
+	alreadyRunning = false;
 
 	if (!f2.success) {
 		setTimeout(() => {
@@ -116,4 +130,5 @@ document.querySelectorAll(".m-post").forEach((item, index) => {
 
 document.getElementById("overlay").addEventListener("click", () => {
 	document.getElementById("details_popup").classList.remove("show_details");
+	trailerFrame.src = trailerEmptyPage;
 });
