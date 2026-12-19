@@ -93,7 +93,7 @@ router.get("/", (req, res) => res.send(`
 		${conf.nav_code.replace("<span>Home", "<span class=\"active\">Home")}
 
 		<div id="main">
-			<div id="hero">
+			<div id="hero" data-id="${heroElem.id}">
 				<div style="background-image:url('https://image.tmdb.org/t/p/w1280${heroElem.backdrop_path}');"></div>
 				<div></div>
 				<div></div>
@@ -131,6 +131,7 @@ router.get("/", (req, res) => res.send(`
 					<div id="content">
 						<p id="tags"><span></span> <span></span> <span></span></p>
 						<p id="genres"><span>Genres:</span></p>
+						<p id="notification"></p>
 						<p id="overview"></p>
 					</div>
 					<div id="belongs_to_collection">
