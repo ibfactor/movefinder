@@ -4,26 +4,26 @@ let alreadyRunning = false;
 
 function getRelativeTime(targetDate) {
   const now = new Date();
-  const diffInSeconds = Math.round((new Date(targetDate) - now) / 1000);
-  
-  const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+  const target = new Date(targetDate);
+
+  const diffInSeconds = Math.max(0, Math.round((target - now) / 1000));
 
   const units = [
     { unit: 'year', seconds: 31536000 },
     { unit: 'month', seconds: 2592000 },
     { unit: 'week', seconds: 604800 },
-    { unit: 'day', seconds: 86400 },
-    { unit: 'hour', seconds: 3600 },
-    { unit: 'minute', seconds: 60 },
-    { unit: 'second', seconds: 1 }
+    { unit: 'day', seconds: 86400 }
   ];
 
   for (const { unit, seconds } of units) {
-    if (Math.abs(diffInSeconds) >= seconds || unit === 'second') {
-      const value = Math.round(diffInSeconds / seconds);
-      return rtf.format(value, unit);
+    if (diffInSeconds >= seconds) {
+      const value = Math.floor(diffInSeconds / seconds);
+      return `in ${value} ${unit}${value !== 1 ? 's' : ''}`;
     }
   }
+
+  if (diffInSeconds >= 86400) return 'tomorrow';
+  return 'today';
 }
 
 
