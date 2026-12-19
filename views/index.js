@@ -125,6 +125,8 @@ router.get("/", (req, res) => res.send(`
 						<button> <i class="fas fa-play"></i>&nbsp;&nbsp;Play</button>
 						<button> <i class="far fa-bookmark"></i></button>
 						<button> <i class="far fa-thumbs-up"></i></button>
+
+						<button id="muteBtn"><i class="fas fa-volume"></i></button>
 					</div>
 				</div>
 				<div id="overlay"></div>

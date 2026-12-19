@@ -132,3 +132,31 @@ document.getElementById("overlay").addEventListener("click", () => {
 	document.getElementById("details_popup").classList.remove("show_details");
 	trailerFrame.src = trailerEmptyPage;
 });
+
+document.getElementById("muteBtn").addEventListener("click", () => {
+	document.getElementById("muteBtn").children[0].classList.toggle("fa-volume");
+	document.getElementById("muteBtn").children[0].classList.toggle("fa-volume-xmark");
+
+	if (document.getElementById("muteBtn").children[0].classList.contains("fa-volume-xmark")) {
+		trailerFrame.style.opacity = 1;
+		trailerFrame.contentWindow.postMessage(
+			JSON.stringify({
+			  event: "command",
+			  func: "mute",
+			  args: []
+			}),
+			"https://www.youtube.com"
+		);
+	}
+	else {
+		trailerFrame.style.opacity = 1;
+		trailerFrame.contentWindow.postMessage(
+			JSON.stringify({
+			  event: "command",
+			  func: "unMute",
+			  args: []
+			}),
+			"https://www.youtube.com"
+		);
+	}
+});

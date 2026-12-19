@@ -700,3 +700,9 @@ textarea.welcomer:focus + .textarea_options, .textarea_options:hover {
 	padding: 30px;
 	margin-top: -110px;
 }
+#details_popup .buttons button:nth-last-of-type(1) {
+	position: absolute;
+	right: 60px;
+	top: 40px;
+	opacity: 0.5;
+}
