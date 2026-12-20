@@ -461,6 +461,6 @@ document.getElementById("muteBtn").addEventListener("click", () => {
 
 
 document.getElementById("hero").addEventListener("click", () => {
-	getMovieData("hero");
+	getMovieData(document.getElementById("hero").getAttribute("data-id"));
 });
 
