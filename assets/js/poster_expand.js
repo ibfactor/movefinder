@@ -1,3 +1,54 @@
+async function toggleBookmark(element, id, tv = false) {
+	if (!localStorage.getItem("mf-username") || !localStorage.getItem("mf-password")) {
+		document.getElementById("login").click();
+		return;
+	}
+
+	element.setAttribute("disabled", "disabled");
+
+	element.children[0].classList.remove("fa-bookmark");
+	element.children[0].classList.remove("far");
+
+	element.children[0].classList.add("fas");
+	element.children[0].classList.add("fa-circle-notch");
+	element.children[0].classList.add("fa-spin");
+
+	let link = "/api/account/toggle_bookmark";
+	if (tv) {
+		link = "/api/account/toggle_bookmark_tv";
+	}
+
+	const f1 = await fetch(link, {
+		method: "POST",
+		headers: {
+			"Content-Type": "application/json"
+		},
+		body: JSON.stringify({
+			email: localStorage.getItem("mf-username"),
+			password: localStorage.getItem("mf-password"),
+			id: id.toString()
+		})
+	});
+	const f2 = await f1.json();
+
+	element.removeAttribute("disabled");
+
+	if (!f2.success || !f2.msg) {
+		element.children[0].classList.add("fa-bookmark");
+		element.children[0].classList.add("far");
+
+		element.children[0].classList.remove("fas");
+		element.children[0].classList.remove("fa-circle-notch");
+		element.children[0].classList.remove("fa-spin");
+	}
+	else {
+		element.children[0].classList.add("fa-bookmark");
+
+		element.children[0].classList.remove("fa-circle-notch");
+		element.children[0].classList.remove("fa-spin");
+	}
+}
+
 const trailerFrame = document.querySelector("#details_popup > div > div > iframe");
 const trailerEmptyPage = `data:text/html;base64,PCFET0NUWVBFIGh0bWw+PGh0bWw+PGhlYWQ+PHN0eWxlPmh0bWwsYm9keXtiYWNrZ3JvdW5kOnRyYW5zcGFyZW50O21hcmdpbjowfTwvc3R5bGU+PC9oZWFkPjxib2R5PjwvYm9keT48L2h0bWw+`;
 let alreadyRunning = false;
@@ -43,7 +94,12 @@ async function getMovieData(id) {
 	if (alreadyRunning) return;
 	alreadyRunning = true;
 
-	const f1 = await fetch("/api/info/movie_data?id=" + id);
+	let ext = "";
+	if (localStorage.getItem("mf-username") && localStorage.getItem("mf-password")) {
+		ext = "&email=" + encodeURIComponent(localStorage.getItem("mf-username"));
+	}
+
+	const f1 = await fetch("/api/info/movie_data?id=" + id + ext);
 	const f2 = await f1.json();
 
 	alreadyRunning = false;
@@ -59,6 +115,22 @@ async function getMovieData(id) {
 
 	document.getElementById("details_popup").classList.add("show_details");
 	document.getElementById("details_popup").children[0].children[0].style.backgroundImage = "url('https://image.tmdb.org/t/p/w1280" + movie.backdrop_path + "')";
+
+
+	if (!f2.msg.bookmarked) {
+		document.querySelectorAll("#details_popup .buttons > button")[1].children[0].classList.remove("fas");
+		document.querySelectorAll("#details_popup .buttons > button")[1].children[0].classList.add("far");
+	}
+	else {
+		document.querySelectorAll("#details_popup .buttons > button")[1].children[0].classList.add("fas");
+		document.querySelectorAll("#details_popup .buttons > button")[1].children[0].classList.remove("far");
+	}
+
+	document.getElementById("containerOwner").scrollTo({
+	  top: 0,
+	  left: 0,
+	  behavior: 'smooth'
+	});
 
 	stopFindingImages = false;
 	movie.images.logos.forEach((image) => {
@@ -76,6 +148,10 @@ async function getMovieData(id) {
 	document.getElementById("tags").children[2].innerHTML = `<i class="fa-brands fa-imdb"></i> ` + (Math.round(movie.vote_average * 100) / 100).toFixed(2);
 
 	document.getElementById("overview").innerText = movie.overview;
+
+	document.getElementById("notification").innerHTML = "";
+
+	document.querySelectorAll("#details_popup .buttons > button")[1].setAttribute("onclick", `toggleBookmark(this, "${movie.id}");`);
 
 	document.getElementById("belongs_to_collection").style.display = "none";
 	if (movie.belongs_to_collection) {
@@ -164,7 +240,12 @@ async function getTVData(id) {
 	if (alreadyRunning) return;
 	alreadyRunning = true;
 
-	const f1 = await fetch("/api/info/tv_data?id=" + id);
+	let ext = "";
+	if (localStorage.getItem("mf-username") && localStorage.getItem("mf-password")) {
+		ext = "&email=" + encodeURIComponent(localStorage.getItem("mf-username"));
+	}
+
+	const f1 = await fetch("/api/info/tv_data?id=" + id + ext);
 	const f2 = await f1.json();
 
 	alreadyRunning = false;
@@ -180,6 +261,22 @@ async function getTVData(id) {
 
 	document.getElementById("details_popup").classList.add("show_details");
 	document.getElementById("details_popup").children[0].children[0].style.backgroundImage = "url('https://image.tmdb.org/t/p/w1280" + movie.backdrop_path + "')";
+
+
+	if (!f2.msg.bookmarked) {
+		document.querySelectorAll("#details_popup .buttons > button")[1].children[0].classList.remove("fas");
+		document.querySelectorAll("#details_popup .buttons > button")[1].children[0].classList.add("far");
+	}
+	else {
+		document.querySelectorAll("#details_popup .buttons > button")[1].children[0].classList.add("fas");
+		document.querySelectorAll("#details_popup .buttons > button")[1].children[0].classList.remove("far");
+	}
+
+	document.getElementById("containerOwner").scrollTo({
+	  top: 0,
+	  left: 0,
+	  behavior: 'smooth'
+	});
 
 	stopFindingImages = false;
 	movie.images.logos.forEach((image) => {
@@ -223,9 +320,17 @@ async function getTVData(id) {
 
 			document.getElementById("notification").innerHTML = `<i class="fas fa-bell"></i>` + text;
 		}
+		else {
+			document.getElementById("notification").innerHTML = "";
+		}
+	}
+	else {
+		document.getElementById("notification").innerHTML = "";
 	}
 
 	document.getElementById("overview").innerText = movie.overview;
+
+	document.querySelectorAll("#details_popup .buttons > button")[1].setAttribute("onclick", `toggleBookmark(this, "${movie.id}", true);`);
 
 
 	var genresText = "";
@@ -287,7 +392,7 @@ async function getTVData(id) {
 
 	for (var i = 0; i < movie.videos.results.length; i++) {
 		const video = movie.videos.results[i];
-		if (!video.official) continue;
+		// if (!video.official) continue;
 		if (video.site.toLowerCase() != "youtube") continue;
 		if (video.type != "Trailer") continue;
 

@@ -8,6 +8,33 @@ const router = Router();
 router.use(express.json());
 
 
+async function checkBookmark(email, id) {
+	const user = await db.get(["emails", email.toLowerCase().trim()]);
+	if (!user.value || !user.value["bookmarks"]) {
+		return false;
+	}
+	else if (user.value.bookmarks.includes(id)) {
+		return true;
+	}
+	else {
+		return false;
+	}
+}
+
+async function checkBookmarkTV(email, id) {
+	const user = await db.get(["emails", email.toLowerCase().trim()]);
+	if (!user.value || !user.value["bookmarks_tv"]) {
+		return false;
+	}
+	else if (user.value.bookmarks_tv.includes(id)) {
+		return true;
+	}
+	else {
+		return false;
+	}
+}
+
+
 router.get("/movie_data", async (req, res) => {
 	try {
 
@@ -18,6 +45,11 @@ router.get("/movie_data", async (req, res) => {
 			var f3 = await fetch("https://api.themoviedb.org/3/collection/" + f2.belongs_to_collection.id + "?append_to_response=images,videos&api_key=" + conf.key);
 			var f4 = await f3.json();
 			f2.collection_data = f4.parts;
+		}
+
+		f2.bookmarked = false;
+		if (req.query.email && (await checkBookmark(req.query.email, req.query.id))) {
+			f2.bookmarked = true;
 		}
 
 		res.send({
@@ -44,6 +76,11 @@ router.get("/tv_data", async (req, res) => {
 			var f3 = await fetch("https://api.themoviedb.org/3/collection/" + f2.belongs_to_collection.id + "?append_to_response=images,videos&api_key=" + conf.key);
 			var f4 = await f3.json();
 			f2.collection_data = f4.parts;
+		}
+
+		f2.bookmarked = false;
+		if (req.query.email && await checkBookmarkTV(req.query.email, req.query.id)) {
+			f2.bookmarked = true;
 		}
 
 		res.send({

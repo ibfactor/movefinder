@@ -31,16 +31,6 @@ router.post("/update_bio", async (req, res) => {
 
 			const new_val = user.value;
 
-			/*{
-			  username: "",
-			  password: "",
-			  profile_banner: "",
-			  profile_picture: "",
-			  watch_history_movie: [],
-			  watch_history_tv: [],
-			  watch_list: []
-			}*/
-
 			new_val["bio"] = bio.slice(0, 150);
 
 			await db.set(["emails", email.toLowerCase().trim()], new_val);
@@ -48,6 +38,114 @@ router.post("/update_bio", async (req, res) => {
 			res.send({
 				success: true,
 				msg: bio.slice(0, 150)
+			});
+		}
+	}
+	catch (err) {
+		res.send({
+			success: false,
+			msg: "An unexpected error occured, try again later."
+		});
+	}
+});
+
+router.post("/toggle_bookmark", async (req, res) => {
+	const { email, password, id } = req.body;
+	try {
+		const user = await db.get(["emails", email.toLowerCase().trim()]);
+		if (!user.value) {
+			res.send({
+				success: false,
+				msg: "Incorrect email or password."
+			});
+		}
+		else {
+			const hashedPassword = createHash("sha256").update(password).digest("hex");
+			const actualPassword = user.value.password;
+
+			if (hashedPassword != actualPassword) {
+				res.send({
+					success: false,
+					msg: "Incorrect email or password."
+				});
+				return;
+			}
+
+			const new_val = user.value;
+
+			let added = false;
+
+			if (!new_val["bookmarks"]) {
+				new_val["bookmarks"] = [];
+			}
+
+			if (!new_val["bookmarks"].includes(id)) {
+				new_val["bookmarks"].push(id);
+				added = true;
+			}
+			else {
+				new_val["bookmarks"] = new_val["bookmarks"].filter(e => e != id);
+			}
+
+			await db.set(["emails", email.toLowerCase().trim()], new_val);
+
+			res.send({
+				success: true,
+				msg: added
+			});
+		}
+	}
+	catch (err) {
+		res.send({
+			success: false,
+			msg: "An unexpected error occured, try again later."
+		});
+	}
+});
+
+router.post("/toggle_bookmark_tv", async (req, res) => {
+	const { email, password, id } = req.body;
+	try {
+		const user = await db.get(["emails", email.toLowerCase().trim()]);
+		if (!user.value) {
+			res.send({
+				success: false,
+				msg: "Incorrect email or password."
+			});
+		}
+		else {
+			const hashedPassword = createHash("sha256").update(password).digest("hex");
+			const actualPassword = user.value.password;
+
+			if (hashedPassword != actualPassword) {
+				res.send({
+					success: false,
+					msg: "Incorrect email or password."
+				});
+				return;
+			}
+
+			const new_val = user.value;
+
+			let added = false;
+
+			if (!new_val["bookmarks_tv"]) {
+				new_val["bookmarks_tv"] = [];
+			}
+
+			if (!new_val["bookmarks_tv"].includes(id)) {
+				new_val["bookmarks_tv"].push(id);
+				added = true;
+			}
+			else {
+				new_val["bookmarks_tv"] = new_val["bookmarks_tv"].filter(e => e != id);
+			}
+
+			await db.set(["emails", email.toLowerCase().trim()], new_val);
+
+			res.send({
+				success: true,
+				msg: added
 			});
 		}
 	}

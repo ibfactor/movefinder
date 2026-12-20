@@ -746,7 +746,7 @@ textarea.welcomer:focus + .textarea_options, .textarea_options:hover {
 }
 
 #notification {
-    background-color: rgba(0, 50, 50);
+    background-color: rgba(95, 158, 160, 0.2);
     padding: 10px;
     border-radius: 5px;
     position: relative;
@@ -762,4 +762,11 @@ textarea.welcomer:focus + .textarea_options, .textarea_options:hover {
     font-size: 11px;
     text-transform: uppercase;
 }
+#notification:not(#notification:has(i)) {
+	display: none;
+}
 
+
+.fa-spin {
+	--fa-animation-duration: 0.75s;
+}
