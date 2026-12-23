@@ -61,6 +61,9 @@ input:focus {
 	opacity: 0.5;
 	transition: 0.2s all;
 }
+#head i.fa-spin {
+	top: calc(50% - 8px);
+}
 #head input:focus + i {
 	opacity: 0.8;
 }

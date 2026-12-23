@@ -55,13 +55,22 @@ window.addEventListener("keyup", (event) => {
 
 async function search(query) {
 	document.getElementById("search").innerHTML = "";
+
 	if (!query) {
 		document.getElementById("search").classList.remove("active");
 		return;
 	}
 
+	document.querySelector("#head input + i").classList.remove("fa-search");
+	document.querySelector("#head input + i").classList.add("fa-spin");
+	document.querySelector("#head input + i").classList.add("fa-circle-notch");
+	
 	const f1 = await fetch("/api/info/search?q=" + query);
 	const f2 = await f1.json();
+
+	document.querySelector("#head input + i").classList.add("fa-search");
+	document.querySelector("#head input + i").classList.remove("fa-spin");
+	document.querySelector("#head input + i").classList.remove("fa-circle-notch");
 
 	if (f2.success) {
 		document.getElementById("search").classList.add("active");
@@ -93,5 +102,18 @@ async function search(query) {
 	}
 }
 
-search("avenger");
+
+window.searchTimeout = setTimeout(() => {
+	console.log("Search initiated!");
+}, 50);
+document.querySelector("#head input").addEventListener("keyup", () => {
+	if (event.key == "Enter" || event.key == "ArrowUp" || event.key == "ArrowDown") return;
+
+	clearTimeout(window.searchTimeout);
+	window.searchTimeout = setTimeout(() => {
+		search(document.querySelector("#head input").value);
+	}, 1300);
+});
+
+
 
