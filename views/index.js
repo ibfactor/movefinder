@@ -138,6 +138,10 @@ router.get("/", (req, res) => res.send(`
 						<h3></h3>
 						<div class="m-grid"></div>
 					</div>
+					<div id="similar">
+						<h3>Similar</h3>
+						<div class="m-grid"></div>
+					</div>
 				</div>
 				<div id="overlay"></div>
 			</div>
@@ -161,6 +165,11 @@ router.get("/", (req, res) => res.send(`
 				<span class="fail"><i class="fas fa-times"></i></span>
 			</div>
 			<button class="input" id="continueMail">Continue <i class="fas fa-chevron-right"></i></button>
+		</div>
+
+		<div id="preferences">
+			<i class="fas fa-thumbs-up"></i>
+			<p>Your preferences have been updated! (can be modified in your profile)</p>
 		</div>
 
 		<script src="/assets/js/nav.js"></script>

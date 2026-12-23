@@ -1,3 +1,48 @@
+function showPreferencesUpdate() {
+	setTimeout(() => {
+		document.querySelector("#preferences").classList.add("showActive");
+	}, 200);
+	setTimeout(() => {
+		document.querySelector("#preferences").classList.remove("showActive");
+	}, 2500);
+}
+
+async function addPreference(element, id, t) {
+	if (!localStorage.getItem("mf-username") || !localStorage.getItem("mf-password")) {
+		document.getElementById("login").click();
+		return;
+	}
+
+	element.setAttribute("disabled", "disabled");
+
+	element.children[0].classList.remove("fa-thumbs-up");
+	element.children[0].classList.add("fa-circle-notch");
+	element.children[0].classList.add("fa-spin");
+
+	const f1 = await fetch("/api/account/add_preference", {
+		method: "POST",
+		headers: {
+			"Content-Type": "application/json"
+		},
+		body: JSON.stringify({
+			email: localStorage.getItem("mf-username"),
+			password: localStorage.getItem("mf-password"),
+			id: id,
+			type: t
+		})
+	});
+	const f2 = await f1.json();
+
+	element.removeAttribute("disabled");
+	element.children[0].classList.add("fa-thumbs-up");
+	element.children[0].classList.remove("fa-circle-notch");
+	element.children[0].classList.remove("fa-spin");
+		
+	if (f2.success && f2.msg) {
+		showPreferencesUpdate();
+	}
+}
+
 async function toggleBookmark(element, id, tv = false) {
 	if (!localStorage.getItem("mf-username") || !localStorage.getItem("mf-password")) {
 		document.getElementById("login").click();
@@ -116,6 +161,24 @@ async function getMovieData(id) {
 	document.getElementById("details_popup").classList.add("show_details");
 	document.getElementById("details_popup").children[0].children[0].style.backgroundImage = "url('https://image.tmdb.org/t/p/w1280" + movie.backdrop_path + "')";
 
+	document.getElementById("similar").children[1].innerHTML = "";
+	movie.similar.results.forEach((item) => {
+		if (!item.poster_path) return;
+		document.getElementById("similar").children[1].innerHTML +=
+			`
+				<div class="m-post" data-id="${item.id}" data-type="m" onclick="getMovieData('${item.id}')">
+					<div class="tools">
+						<p></p>
+						<p>${item.title}</p>
+						<button> <i class="fas fa-play"></i>&nbsp;&nbsp;Play</button>
+						<button> <i class="far fa-bookmark"></i> </button>
+						<button> <i class="fas fa-chevron-down"></i> </button>
+					</div>
+					<div class="bg" style="background-image:url(https://image.tmdb.org/t/p/w500${item.poster_path});"></div>
+				</div>
+			`
+		;
+	});
 
 	if (!f2.msg.bookmarked) {
 		document.querySelectorAll("#details_popup .buttons > button")[1].children[0].classList.remove("fas");
@@ -201,12 +264,15 @@ async function getMovieData(id) {
 	}
 
 	var genresText = "";
-
+	var genresProgrammatic = "";
 	movie.genres.forEach((genre) => {
 		genresText += genre.name + ", ";
+		genresProgrammatic += genre.name + "/" + genre.id + ",";
 	});
 
 	document.getElementById("genres").innerHTML = `<span>Genres:</span> ${genresText.slice(0, -2)}`;
+
+	document.querySelectorAll("#details_popup .buttons > button")[2].setAttribute("onclick", `addPreference(this, "${genresProgrammatic}", "m");`);
 
 	for (var i = 0; i < movie.videos.results.length; i++) {
 		const video = movie.videos.results[i];
@@ -334,13 +400,34 @@ async function getTVData(id) {
 
 
 	var genresText = "";
-
+	var genresProgrammatic = "";
 	movie.genres.forEach((genre) => {
 		genresText += genre.name + ", ";
+		genresProgrammatic += genre.name + "/" + genre.id + ",";
 	});
 
 	document.getElementById("genres").innerHTML = `<span>Genres:</span> ${genresText.slice(0, -2)}`;
 
+	document.querySelectorAll("#details_popup .buttons > button")[2].setAttribute("onclick", `addPreference(this, "${genresProgrammatic}", "t");`);
+
+	document.getElementById("similar").children[1].innerHTML = "";
+	movie.similar.results.forEach((item) => {
+		if (!item.poster_path) return;
+		document.getElementById("similar").children[1].innerHTML +=
+			`
+				<div class="m-post" data-id="${item.id}" data-type="m" onclick="getTVData('${item.id}')">
+					<div class="tools">
+						<p></p>
+						<p>${item.name}</p>
+						<button> <i class="fas fa-play"></i>&nbsp;&nbsp;Play</button>
+						<button> <i class="far fa-bookmark"></i> </button>
+						<button> <i class="fas fa-chevron-down"></i> </button>
+					</div>
+					<div class="bg" style="background-image:url(https://image.tmdb.org/t/p/w500${item.poster_path});"></div>
+				</div>
+			`
+		;
+	});
 
 	document.getElementById("belongs_to_collection").style.display = "none";
 	if (movie.belongs_to_collection) {

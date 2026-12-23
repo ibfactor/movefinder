@@ -157,4 +157,63 @@ router.post("/toggle_bookmark_tv", async (req, res) => {
 	}
 });
 
+
+router.post("/add_preference", async (req, res) => {
+	const { email, password, id, type } = req.body;
+	try {
+		const user = await db.get(["emails", email.toLowerCase().trim()]);
+		if (!user.value) {
+			res.send({
+				success: false,
+				msg: "Incorrect email or password."
+			});
+		}
+		else {
+			const hashedPassword = createHash("sha256").update(password).digest("hex");
+			const actualPassword = user.value.password;
+
+			if (hashedPassword != actualPassword) {
+				res.send({
+					success: false,
+					msg: "Incorrect email or password."
+				});
+				return;
+			}
+
+			const new_val = user.value;
+
+			if (!new_val["preferences"]) {
+				new_val["preferences"] = {
+					"m": [],
+					"t": [],
+				};
+			}
+
+			if (type != "m" && type != "t") {
+				res.send({
+					success: false,
+					msg: false
+				});
+			}
+
+			new_val["preferences"][type].push(id);
+
+			await db.set(["emails", email.toLowerCase().trim()], new_val);
+
+			res.send({
+				success: true,
+				msg: true
+			});
+		}
+	}
+	catch (err) {
+		res.send({
+			success: false,
+			msg: "An unexpected error occured, try again later."
+		});
+	}
+});
+
+
+
 export default router;

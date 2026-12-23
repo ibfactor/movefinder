@@ -619,14 +619,14 @@ textarea.welcomer:focus + .textarea_options, .textarea_options:hover {
 #containerOwner:has(.show_details) {
 	pointer-events: auto;
 }
-#details_popup > div:has(div):not(#belongs_to_collection) {
+#details_popup > div:has(div):not(#belongs_to_collection, #similar) {
 	position: relative;
 	margin-top: -20px;
 	width: 100%;
 	height: 500px;
 	overflow: hidden;
 }
-#details_popup > div:not(#belongs_to_collection) > div {
+#details_popup > div:not(#belongs_to_collection, #similar) > div {
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -635,7 +635,7 @@ textarea.welcomer:focus + .textarea_options, .textarea_options:hover {
 	background-size: cover;
 	background-position: center;
 }
-#details_popup > div:not(#belongs_to_collection) > div > iframe {
+#details_popup > div:not(#belongs_to_collection, #similar) > div > iframe {
 	height: 140%;
 	aspect-ratio: 16/9;
 	zoom: 0.005;
@@ -648,10 +648,10 @@ textarea.welcomer:focus + .textarea_options, .textarea_options:hover {
 	left: 50%;
 	transform: translate(-50%, -50%);
 }
-#details_popup > div:not(#belongs_to_collection) > div:nth-of-type(1) {
+#details_popup > div:not(#belongs_to_collection, #similar) > div:nth-of-type(1) {
 	filter: brightness(0.8) blur(1px);
 }
-#details_popup > div:not(#belongs_to_collection) > div:nth-of-type(2) {
+#details_popup > div:not(#belongs_to_collection, #similar) > div:nth-of-type(2) {
 	background: linear-gradient(360deg,rgba(12, 12, 12, 0.9) 0%, rgba(12, 12, 12, 0.75) 25%, rgba(12, 12, 12, 0.5) 50%, rgba(12, 12, 12, 0.25) 75%, rgba(12, 12, 12, 0) 100%);
 	height: 30px;
 	top: auto;
@@ -726,7 +726,7 @@ textarea.welcomer:focus + .textarea_options, .textarea_options:hover {
 }
 
 
-#content, #belongs_to_collection {
+#content, #belongs_to_collection, #similar {
 	padding: 20px;
 }
 #content p:not(#overview) {
@@ -738,10 +738,10 @@ textarea.welcomer:focus + .textarea_options, .textarea_options:hover {
 #content #tags span {
 	margin-right: 10px;
 }
-#belongs_to_collection {
+#belongs_to_collection, #similar {
 	padding-top: 0;
 }
-#belongs_to_collection h3 {
+#belongs_to_collection h3, #similar h3 {
 	margin-bottom: 10px;
 }
 
@@ -769,4 +769,36 @@ textarea.welcomer:focus + .textarea_options, .textarea_options:hover {
 
 .fa-spin {
 	--fa-animation-duration: 0.75s;
+}
+
+
+#preferences {
+    background-color: rgba(95, 158, 160, 0.2);
+    padding: 5px;
+    border-radius: 10px;
+    position: relative;
+    padding-left: 52px;
+    padding-right: 20px;
+
+    position: fixed;
+    bottom: -100%;
+
+    left: 50%;
+    transform: translateX(-50%);
+    backdrop-filter: blur(4px) brightness(0.3);
+
+    transition: 0.3s all;
+
+    max-width: 560px;
+    width: calc(90% - 50px);
+
+}
+#preferences i {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 20px;
+}
+#preferences.showActive {
+	bottom: 15px;
 }
