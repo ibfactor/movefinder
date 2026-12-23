@@ -4,6 +4,7 @@ import { Router } from "express";
 const router = Router();
 
 router.use("/account", (await import("./account.js")).default);
+router.use("/browse", (await import("./browse.js")).default);
 
 const page = "1";
 
@@ -12,8 +13,8 @@ var pageTV = page;
 var pageAnime = page;
 
 var today = new Date();
-var dd = String(today.getDate()).padStart(2, '0');
-var mm = String(today.getMonth() + 1).padStart(2, '0');
+var dd = String(today.getDate()).padStart(2, "0");
+var mm = String(today.getMonth() + 1).padStart(2, "0");
 var yyyy = today.getFullYear();
 
 const moviesReq = await fetch("https://api.themoviedb.org/3/discover/movie?include_adult=false&include_video=true&language=en-US&sort_by=popularity.desc&api_key=" + conf.key + "&page=" + pageMovie);
@@ -93,7 +94,7 @@ router.get("/", (req, res) => res.send(`
 		${conf.nav_code.replace("<span>Home", "<span class=\"active\">Home")}
 
 		<div id="main">
-			<div id="hero" data-id="${heroElem.id}">
+			<div id="hero" data-id="${heroElem.id}" data-type="m">
 				<div style="background-image:url('https://image.tmdb.org/t/p/w1280${heroElem.backdrop_path}');"></div>
 				<div></div>
 				<div></div>

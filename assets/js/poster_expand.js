@@ -554,6 +554,11 @@ document.getElementById("muteBtn").addEventListener("click", () => {
 
 
 document.getElementById("hero").addEventListener("click", () => {
-	getMovieData(document.getElementById("hero").getAttribute("data-id"));
+	if (document.getElementById("hero").getAttribute("data-type") == "m") {
+		getMovieData(document.getElementById("hero").getAttribute("data-id"));
+	}
+	else {
+		getTVData(document.getElementById("hero").getAttribute("data-id"));
+	}
 });
 
