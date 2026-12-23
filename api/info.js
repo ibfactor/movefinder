@@ -98,4 +98,32 @@ router.get("/tv_data", async (req, res) => {
 	}
 });
 
+
+router.get("/search", async (req, res) => {
+	try {
+
+		const f1 = await fetch("https://api.themoviedb.org/3/search/multi?language=en-US&api_key=" + conf.key + "&include_adult=false&query=" + req.query.q);
+ 		const f2 = await f1.json();
+
+ 		const final = [];
+ 		for (var i = 0; i < f2.results.length; i++) {
+ 			if (!f2.results[i].adult && !f2.results[i].softcore) {
+ 				final.push(f2.results[i]);
+ 			}
+ 		}
+
+		res.send({
+			success: true,
+			msg: f2
+		});
+
+	}
+	catch (err) {
+		res.send({
+			success: false,
+			msg: "An unexpected error occured, try again later."
+		});
+	}
+});
+
 export default router;

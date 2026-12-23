@@ -90,7 +90,7 @@ router.get("/", (req, res) => res.send(`
 		${conf.head_code}
 	</head>
 	<body>
-		<div id="head"><h1>${conf.site_name}</h1> <input type="text" placeholder="Look up your favourite movie..."></div>
+		<div id="head"><h1>${conf.site_name}</h1> <input type="text" placeholder="Look up your favourite movie..."> <i class="fas fa-search"></i></div>
 		${conf.nav_code.replace("<span>Home", "<span class=\"active\">Home")}
 
 		<div id="main">
@@ -112,6 +112,9 @@ router.get("/", (req, res) => res.send(`
 			<div class="m-grid">${tvText}</div>
 			<h2>Greatest Anime</h2>
 			<div class="m-grid">${animeText}</div>
+
+			<div id="search">
+			</div>
 
 			<div id="containerOwner">
 				<div id="details_popup">
@@ -177,6 +180,7 @@ router.get("/", (req, res) => res.send(`
 		<script src="/assets/js/login.js"></script>
 		<script src="/assets/js/poster_expand.js"></script>
 		<script src="/assets/js/render.js"></script>
+		<script src="/assets/js/search.js"></script>
 	</body>
 </html>
 `));
