@@ -5,6 +5,7 @@ const router = Router();
 
 router.use("/account", (await import("./account.js")).default);
 router.use("/browse", (await import("./browse.js")).default);
+router.use("/watch", (await import("./watch.js")).default);
 
 const page = "1";
 

@@ -5,7 +5,6 @@ window.addEventListener("keyup", (event) => {
 
 	if (event.key == "Enter") {
 		document.querySelector(".search-item.active").click();
-		search("");
 	}
 	else if (event.key == "ArrowUp") {
 		if (document.querySelector(".search-item.active").previousElementSibling) {
@@ -80,7 +79,7 @@ async function search(query) {
 			if (!item.release_date && !item.first_air_date) return;
 			if (!item.poster_path) return;
 			document.getElementById("search").innerHTML +=
-				`<div class="search-item${index == 0 ? " active" : ""}" onclick="${item.media_type == "movie" ? "getMovieData" : "getTVData"}(${item.id});">
+				`<div class="search-item${index == 0 ? " active" : ""}" onclick="${item.media_type == "movie" ? "getMovieData" : "getTVData"}(${item.id});search('');">
 					<div style="background-image:url('https://image.tmdb.org/t/p/w500${item.poster_path}');"></div>
 					<div>
 						<h5>${item.title || item.name}</h5>

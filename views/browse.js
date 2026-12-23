@@ -178,7 +178,7 @@ router.get("/", async (req, res) => {
 				${conf.head_code}
 			</head>
 			<body>
-				<div id="head"><h1>${conf.site_name}</h1> <input type="text" placeholder="Look up your favourite movie..."></div>
+			<div id="head"><h1>${conf.site_name}</h1> <input type="text" placeholder="Look up your favourite movie..."> <i class="fas fa-search"></i></div>
 				${navCode}
 
 				<div id="main">
@@ -196,6 +196,9 @@ router.get("/", async (req, res) => {
 
 					<h2>Today's Pick</h2>
 					<div class="m-grid">${finalText}</div>
+
+					<div id="search">
+					</div>
 
 					<div id="containerOwner">
 						<div id="details_popup">
@@ -261,6 +264,7 @@ router.get("/", async (req, res) => {
 				<script src="/assets/js/login.js"></script>
 				<script src="/assets/js/poster_expand.js"></script>
 				<script src="/assets/js/render.js"></script>
+				<script src="/assets/js/search.js"></script>
 			</body>
 		</html>
 	`);

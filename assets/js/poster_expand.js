@@ -553,12 +553,14 @@ document.getElementById("muteBtn").addEventListener("click", () => {
 });
 
 
-document.getElementById("hero").addEventListener("click", () => {
-	if (document.getElementById("hero").getAttribute("data-type") == "m") {
-		getMovieData(document.getElementById("hero").getAttribute("data-id"));
-	}
-	else {
-		getTVData(document.getElementById("hero").getAttribute("data-id"));
-	}
-});
+if (location.href.replace("https://", "").replace("http://").split("/")[1].startsWith("browse") || location.href.replace("https://", "").replace("http://").split("/")[1] == "") {
+	document.getElementById("hero").addEventListener("click", () => {
+		if (document.getElementById("hero").getAttribute("data-type") == "m") {
+			getMovieData(document.getElementById("hero").getAttribute("data-id"));
+		}
+		else {
+			getTVData(document.getElementById("hero").getAttribute("data-id"));
+		}
+	});
+}
 

@@ -11,7 +11,7 @@ router.get("/", (req, res) => res.send(`
 		${conf.head_code}
 	</head>
 	<body>
-		<div id="head"><h1>${conf.site_name}</h1> <input type="text" placeholder="Look up your favourite movie..."></div>
+		<div id="head"><h1>${conf.site_name}</h1> <input type="text" placeholder="Look up your favourite movie..."> <i class="fas fa-search"></i></div>
 		${conf.nav_code.replace("<span>Log in", "<span class=\"active\">Log in")}
 
 		<div id="main">
@@ -31,10 +31,57 @@ router.get("/", (req, res) => res.send(`
 			<h4 class="welcomer">About me</h4>
 			<textarea maxlength="150" id="about_me" class="welcomer" placeholder="Click to start writing! (you can write multiple lines)"></textarea>
 			<div class="textarea_options welcomer"> <button id="saveBio"><i class="fas fa-floppy-disk"></i> Save</button> <button id="revert"><i class="fas fa-arrow-rotate-left"></i> Revert</button> <span><span id="word_count">0</span>/150 words</span></div>
+		
+
+			<div id="search">
+			</div>
+
+			<div id="containerOwner">
+				<div id="details_popup">
+					<div>
+						<div>
+							<iframe allow="autoplay" src="data:text/html;base64,PCFET0NUWVBFIGh0bWw+PGh0bWw+PGhlYWQ+PHN0eWxlPmh0bWwsYm9keXtiYWNrZ3JvdW5kOnRyYW5zcGFyZW50O21hcmdpbjowfTwvc3R5bGU+PC9oZWFkPjxib2R5PjwvYm9keT48L2h0bWw+"></iframe>
+						</div>
+						<div></div>
+						<h2></h2>
+					</div>
+					<div class="buttons">
+						<button> <i class="fas fa-play"></i>&nbsp;&nbsp;Play</button>
+						<button> <i class="far fa-bookmark"></i></button>
+						<button> <i class="far fa-thumbs-up"></i></button>
+
+						<button id="muteBtn"><i class="fas fa-volume"></i></button>
+					</div>
+					<div id="content">
+						<p id="tags"><span></span> <span></span> <span></span></p>
+						<p id="genres"><span>Genres:</span></p>
+						<p id="notification"></p>
+						<p id="overview"></p>
+					</div>
+					<div id="belongs_to_collection">
+						<h3></h3>
+						<div class="m-grid"></div>
+					</div>
+					<div id="similar">
+						<h3>Similar</h3>
+						<div class="m-grid"></div>
+					</div>
+				</div>
+				<div id="overlay"></div>
+			</div>
+
+			<div id="preferences">
+				<i class="fas fa-thumbs-up"></i>
+				<p>Your preferences have been updated! (can be modified in your profile)</p>
+			</div>
+
 		</div>
 
 		<script src="/assets/js/nav.js"></script>
 		<script src="/assets/js/account.js"></script>
+		<script src="/assets/js/poster_expand.js"></script>
+		<script src="/assets/js/render.js"></script>
+		<script src="/assets/js/search.js"></script>
 	</body>
 </html>
 `));
