@@ -952,6 +952,7 @@ textarea.welcomer:focus + .textarea_options, .textarea_options:hover {
 	left: 50%;
 	transform: translate(-50%, -50%);
 	text-align: center;
+	width: 100%;
 }
 .player > div > h3 {
 	font-size: 40px;
@@ -973,4 +974,130 @@ textarea.welcomer:focus + .textarea_options, .textarea_options:hover {
 .player button:hover {
 	opacity: 0.8;
 }
+#playerMain {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	pointer-events: none;
+	transition: 0.2s all;
+}
+#playerMain.active {
+	opacity: 1;
+	pointer-events: auto;
+	background-color: #242424;
+	border: 0;
+}
 
+.bg-transparent {
+	background-color: transparent;
+	text-align: center;
+
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+	gap: 10px;
+}
+
+.playerVideos {
+	aspect-ratio: 16/9;
+	display: inline-block;
+	position: relative;
+	border-radius: 5px;
+	overflow: hidden;
+	cursor: pointer;
+}
+.playerVideos > div:nth-of-type(1) {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	background-size: cover;
+	background-position: center;
+}
+.playerVideos > div:nth-of-type(2) {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	background-size: cover;
+	background-position: center;
+	backdrop-filter: blur(0.5px) brightness(0.8);
+	transition: 0.2s all;
+	background: linear-gradient(360deg,rgba(16, 16, 16, 0.9) 0%, rgba(16, 16, 16, 0.75) 25%, rgba(16, 16, 16, 0.5) 50%, rgba(16, 16, 16, 0.25) 75%, rgba(16, 16, 16, 0) 100%);
+}
+.playerVideos > p {
+	position: absolute;
+	bottom: -18px;
+	left: 0;
+	padding-bottom: 5px;
+	padding-left: 5px;
+	padding-right: 5px;
+	text-align: left;
+	color: rgba(255, 255, 255, 0.6);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	width: calc(100% - 10px);
+	transition: 0.2s all;
+	background: linear-gradient(360deg,rgba(16, 16, 16, 0.9) 0%, rgba(16, 16, 16, 0.75) 25%, rgba(16, 16, 16, 0.5) 50%, rgba(16, 16, 16, 0.25) 75%, rgba(16, 16, 16, 0) 100%);
+}
+.playerVideos:hover > p {
+	color: rgba(255, 255, 255, 0.8);
+}
+.playerVideos > div > i {
+	font-size: 30px;
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	color: white;
+	opacity: 0;
+	transition: 0.2s all;
+}
+.playerVideos:hover > div > i {
+	opacity: 1;
+}
+.playerVideos:hover > div:nth-of-type(2) {
+	backdrop-filter: blur(2px) brightness(1);
+}
+#mainFrame[src] {
+	pointer-events: auto;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	transition: 3s all;
+	background-color: #101010;
+}
+#mainFrame {
+	pointer-events: none;
+	width: 100%;
+	height: 0%;
+	border: 0;
+}
+#mainFrame + button {
+	opacity: 0;
+	pointer-events: none;
+	transition: 3s all;
+}
+#mainFrame[src] + button {
+	opacity: 1;
+	pointer-events: auto;
+	display: block;
+	color: rgba(0, 0, 0, 0.8);
+	background-color: rgba(255, 255, 255, 0.8);
+	border-radius: 50%;
+	border: 0;
+	text-align: center;
+	cursor: pointer;
+	border: 1px solid #4a4a4a;
+	transition: 0.2s all;
+	padding: 15px;
+	font-size: 20px;
+	margin-top: 0;
+	position: fixed;
+	left: 15px;
+	top: 15px;
+}

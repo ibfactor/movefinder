@@ -3,6 +3,50 @@ import { Router } from "express";
 
 const router = Router();
 
+router.get("/videos", async (req, res) => {
+	const displayQuery = req.query.id.toLowerCase();
+
+	if (!displayQuery.startsWith("m") && !displayQuery.startsWith("t")) res.send("");
+
+	let navCode = conf.nav_code.replace("<span>Movies", "<span class=\"active\">Movies");
+	let type = "movie";
+	if (displayQuery.startsWith("t")) {
+		navCode = conf.nav_code.replace("<span>TV Shows", "<span class=\"active\">TV Shows");
+		type = "tv"
+	}
+
+	const f1 = await fetch("https://api.themoviedb.org/3/" + type + "/" + req.query.id.replace("m", "").replace("t", "") + "?append_to_response=videos&api_key=" + conf.key);
+	const f2 = await f1.json();
+
+	let videosText = "";
+	f2.videos.results.forEach((video) => {
+		if (video.site != "YouTube") return;
+
+		videosText +=
+			`<div class="playerVideos" onclick="document.getElementById('mainFrame').src='https://youtube.com/embed/${video.key}';">
+				<div style="background-image:url(https://img.youtube.com/vi/${video.key}/hqdefault.jpg);"></div>
+				<div> <i class="fas fa-play"></i> </div>
+				<p>${video.name}</p>
+			</div>`
+		;
+	});
+
+	res.send(`
+		<!DOCTYPE html>
+		<html>
+			<head>
+				${conf.head_code}
+			</head>
+			<body class="bg-transparent">
+				${videosText}
+
+				<iframe id="mainFrame"></iframe>
+				<button onclick="document.getElementById('mainFrame').removeAttribute('src');"><i class="fas fa-chevron-left"></i></button>
+			</body>
+		</html>
+	`);
+});
+
 router.get("/", async (req, res) => {
 	if (!req.query.id) res.redirect("/");
 	const displayQuery = req.query.id.toLowerCase();
@@ -16,7 +60,7 @@ router.get("/", async (req, res) => {
 		type = "tv"
 	}
 
-	const f1 = await fetch("https://api.themoviedb.org/3/" + type + "/" + req.query.id.replace("m", "").replace("t", "") + "?append_to_response=videos&api_key=" + conf.key);
+	const f1 = await fetch("https://api.themoviedb.org/3/" + type + "/" + req.query.id.replace("m", "").replace("t", "") + "?api_key=" + conf.key);
 	const f2 = await f1.json();
 
 	res.send(`
@@ -36,8 +80,9 @@ router.get("/", async (req, res) => {
 						<div></div>
 						<div>
 							<h3>${f2.title || f2.name}</h3>
-							<button><i class="fas fa-play"></i></button>
+							<button id="playButton"><i class="fas fa-play"></i></button>
 						</div>
+						<iframe id="playerMain" class="active" src="/watch/videos?id=${displayQuery}"></iframe>
 					</div>
 
 					<h3>Comments</h3>
@@ -112,6 +157,7 @@ router.get("/", async (req, res) => {
 				<script src="/assets/js/poster_expand.js"></script>
 				<script src="/assets/js/render.js"></script>
 				<script src="/assets/js/search.js"></script>
+				<script src="/assets/js/watch.js"></script>
 			</body>
 		</html>
 	`);

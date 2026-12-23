@@ -190,6 +190,10 @@ async function getMovieData(id) {
 		document.querySelectorAll("#details_popup .buttons > button")[1].children[0].classList.remove("far");
 	}
 
+	document.querySelector("#details_popup .buttons > button").addEventListener("click", () => {
+		location.href = "/watch?id=m" + movie.id;
+	});
+
 	document.getElementById("containerOwner").scrollTo({
 	  top: 0,
 	  left: 0,
@@ -343,6 +347,10 @@ async function getTVData(id) {
 		document.querySelectorAll("#details_popup .buttons > button")[1].children[0].classList.add("fas");
 		document.querySelectorAll("#details_popup .buttons > button")[1].children[0].classList.remove("far");
 	}
+
+	document.querySelector("#details_popup .buttons > button").addEventListener("click", () => {
+		location.href = "/watch?id=m" + movie.id;
+	});
 
 	document.getElementById("containerOwner").scrollTo({
 	  top: 0,
