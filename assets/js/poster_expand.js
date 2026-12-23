@@ -136,6 +136,7 @@ function runtimeToHuman(minutes) {
 }
 
 async function getMovieData(id) {
+	trailerFrame.src = trailerEmptyPage;
 	if (alreadyRunning) return;
 	alreadyRunning = true;
 
@@ -203,6 +204,10 @@ async function getMovieData(id) {
 			document.getElementById("details_popup").children[0].children[2].innerHTML = `<img src="https://image.tmdb.org/t/p/w500${image.file_path}">`;
 		}
 	});
+
+	if (!stopFindingImages) {
+		document.getElementById("details_popup").children[0].children[2].innerHTML = movie.title;
+	}
 
 	document.getElementById("tags").children[0].innerText = movie.release_date.split("-")[0];
 
@@ -303,6 +308,7 @@ async function getMovieData(id) {
 
 
 async function getTVData(id) {
+	trailerFrame.src = trailerEmptyPage;
 	if (alreadyRunning) return;
 	alreadyRunning = true;
 
