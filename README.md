@@ -20,6 +20,20 @@ All movie and TV data and images come from TMDb, while dicebear is used for prof
 - [ ] Site-wide chat
 - [ ] A leaderboard
 
+## Setup
+Clone and open the repository.
+```
+git clone https://github.com/ibfactor/movefinder.git && cd movefinder
+```
+Install the necessary packages.
+```
+npm install
+```
+Run the startup script for local development.
+```
+npm run start
+```
+
 ## AI use
 
 AI was used for help with just one or two functions, the rest was all written by hand.
