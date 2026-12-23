@@ -359,6 +359,10 @@ async function getTVData(id) {
 		}
 	});
 
+	if (!stopFindingImages) {
+		document.getElementById("details_popup").children[0].children[2].innerHTML = movie.name;
+	}
+
 
 	document.getElementById("tags").children[0].innerText = movie.first_air_date.split("-")[0];
 	if (movie.status == "Ended" || movie.status == "Cancelled" || movie.status == "Returning Series") {
