@@ -37,7 +37,7 @@ async function removePreference(name, idList) {
 		const f2 = await f1.json();
 			
 		if (f2.success && f2.msg) {
-			document.querySelector("#preferences").innerHTML = "Your preferences have been updated!";
+			document.querySelector("#preferences").children[1].innerHTML = "Your preferences have been updated!";
 			showPreferencesUpdate();
 		}
 	}
