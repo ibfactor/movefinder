@@ -1101,3 +1101,62 @@ textarea.welcomer:focus + .textarea_options, .textarea_options:hover {
 	left: 15px;
 	top: 15px;
 }
+
+
+
+#preferences_txt {
+	color: rgba(255, 255, 255, 0.5);
+}
+#preferences_txt span {
+	background-color: rgba(255, 255, 255, 0.1);
+	padding: 5px;
+	border-radius: 5px;
+	display: inline-block;
+	margin-bottom: 5px;
+	cursor: pointer;
+	transition: 0.2s all;
+}
+#preferences_txt span:hover a {
+	width: 10px;
+	margin-left: 5px;
+}
+#preferences_txt span:hover {
+	background-color: rgba(255, 255, 255, 0.15);
+}
+#preferences_txt span a {
+	display: inline-block;
+	width: 0px;
+	overflow: hidden;
+	color: white;
+	text-decoration: none;
+	vertical-align: middle;
+	transition: 0.2s all;
+}
+
+
+#confirm_modal {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	background-color: #0c0c0c;
+	box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+	padding: 30px;
+	border-radius: 5px;
+	padding-top: 10px;
+	width: 500px;
+	opacity: 0;
+	display: none;
+	transition: 0.2s all;
+	z-index: 10;
+	pointer-events: auto;
+}
+#confirm_modal button {
+	width: calc(50% - 2.5px);
+}
+#confirm_modal button:nth-of-type(1) {
+	color: rgba(242, 80, 80, 0.8);
+}
+#main:has(.block_scroll) {
+	pointer-events: none;
+}

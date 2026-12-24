@@ -1,6 +1,51 @@
 const email = localStorage.getItem("mf-username");
 const password = localStorage.getItem("mf-password");
 
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+
+async function removePreference(name, idList) {
+	const finalIDs = [];
+	idList.split(",").forEach((elem) => {
+		if (!elem) return;
+		finalIDs.push(name + "/" + idList);
+	});
+	if (name == "undefined") {
+		finalIDs.push("undefined");
+	}
+	for (var i = 0; i < finalIDs.length; i++) {
+		const id = finalIDs[i];
+
+		const f1 = await fetch("/api/account/remove_preference", {
+			method: "POST",
+			headers: {
+				"Content-Type": "application/json"
+			},
+			body: JSON.stringify({
+				email: localStorage.getItem("mf-username"),
+				password: localStorage.getItem("mf-password"),
+				id: id
+			})
+		});
+		const f2 = await f1.json();
+			
+		if (f2.success && f2.msg) {
+			document.querySelector("#preferences").innerHTML = "Your preferences have been updated!";
+			showPreferencesUpdate();
+		}
+	}
+	getAccountDetails();
+}
+
+
+
 async function getAccountDetails() {
 	const f1 = await fetch("/api/get_userdata", {
 		method: "POST",
@@ -29,7 +74,72 @@ async function getAccountDetails() {
 	if (typeof f2.msg.bio !== "undefined" && f2.msg.bio) {
 		document.getElementById("about_me").value = f2.msg.bio;
 	}
+
+	if (!f2.msg.preferences) {
+		document.getElementById("preferences_txt").innerHTML = "Oh well um this is awkward... looks like we dont have anything on your tab right now. Try liking something perhaps?";
+	}
+	else {
+
+		const finalPrefs = {};
+		const translID = {};
+		f2.msg.preferences.m.forEach((ls) => {
+			ls.split(",").forEach((genre) => {
+				if (!genre) return;
+				if (!finalPrefs[genre.split("/")[0]]) finalPrefs[genre.split("/")[0]] = 0;
+				finalPrefs[genre.split("/")[0]]++;
+				if (!translID[genre.split("/")[0]]) translID[genre.split("/")[0]] = [];
+				if (!translID[genre.split("/")[0]].includes(Number(genre.split("/")[1]))) translID[genre.split("/")[0]].push(Number(genre.split("/")[1]));
+ 			});
+		});
+		f2.msg.preferences.t.forEach((ls) => {
+			ls.split(",").forEach((genre) => {
+				if (!genre) return;
+				if (!finalPrefs[genre.split("/")[0]]) finalPrefs[genre.split("/")[0]] = 0;
+				finalPrefs[genre.split("/")[0]]++;
+				if (!translID[genre.split("/")[0]]) translID[genre.split("/")[0]] = [];
+				if (!translID[genre.split("/")[0]].includes(Number(genre.split("/")[1]))) translID[genre.split("/")[0]].push(Number(genre.split("/")[1]));
+			});
+		});
+
+		const sortedPrefs = Object.entries(finalPrefs).sort((a, b) => b[1] - a[1]);
+
+		let finalPreferences = "";
+		sortedPrefs.forEach((genre) => {
+			finalPreferences += "<span data-id=\"" + escapeHtml(translID[genre[0]].toString()) + "\">" + escapeHtml(genre[0]) + "<a href=\"#\">&times;</a></span>,&nbsp;&nbsp;";
+		});
+		document.getElementById("preferences_txt").innerHTML = finalPreferences.slice(0, -13);
+
+		document.querySelectorAll("#preferences_txt > span").forEach((element, index) => {
+			element.addEventListener("click", () => {
+
+				document.getElementById("confirm_modal").style.display = "block";
+				document.getElementById("confirm_modal").classList.add("block_scroll");
+				setTimeout(() => {
+					document.getElementById("confirm_modal").style.opacity = "1";
+				}, 200);
+
+				document.querySelector("#confirm_modal span").innerText = element.innerText.replace("&times;", "").replace("×", "").trim();
+				document.querySelectorAll("#confirm_modal button")[1].setAttribute("onclick", `removePreference("${element.innerText.replace("&times;", "").replace("×", "").trim()}", document.querySelectorAll("#preferences_txt > span")[${index}].getAttribute("data-id"));`);
+			});
+		});
+	}
 }
+
+document.getElementById("cancelDeletion").addEventListener("click", () => {
+	document.getElementById("confirm_modal").style.opacity = "0";
+	document.getElementById("confirm_modal").classList.remove("block_scroll");
+	setTimeout(() => {
+		document.getElementById("confirm_modal").style.display = "none";
+	}, 200);
+});
+
+document.getElementById("confirmDeletion").addEventListener("click", () => {
+	document.getElementById("confirm_modal").style.opacity = "0";
+	document.getElementById("confirm_modal").classList.remove("block_scroll");
+	setTimeout(() => {
+		document.getElementById("confirm_modal").style.display = "none";
+	}, 200);
+});
 
 getAccountDetails();
 

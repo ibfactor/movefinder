@@ -4,6 +4,7 @@ function showPreferencesUpdate() {
 	}, 200);
 	setTimeout(() => {
 		document.querySelector("#preferences").classList.remove("showActive");
+		document.querySelector("#preferences").innerHTML = "Your preferences have been updated! (can be modified in your profile)";
 	}, 2500);
 }
 

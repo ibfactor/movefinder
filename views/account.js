@@ -31,7 +31,8 @@ router.get("/", (req, res) => res.send(`
 			<h4 class="welcomer">About me</h4>
 			<textarea maxlength="150" id="about_me" class="welcomer" placeholder="Click to start writing! (you can write multiple lines)"></textarea>
 			<div class="textarea_options welcomer"> <button id="saveBio"><i class="fas fa-floppy-disk"></i> Save</button> <button id="revert"><i class="fas fa-arrow-rotate-left"></i> Revert</button> <span><span id="word_count">0</span>/150 words</span></div>
-		
+			<br><br>
+			<p class="welcomer">You like to watch... <span id="preferences_txt"></span></p>
 
 			<div id="search">
 			</div>
@@ -73,6 +74,13 @@ router.get("/", (req, res) => res.send(`
 			<div id="preferences">
 				<i class="fas fa-thumbs-up"></i>
 				<p>Your preferences have been updated! (can be modified in your profile)</p>
+			</div>
+
+			<div id="confirm_modal">
+				<h2>Are you sure you want to remove "<span></span>"</h2>
+				<p>This action is permanent and cannot be undone.</p>
+				<button class="input" id="cancelDeletion">Cancel</button>
+				<button class="input" id="confirmDeletion">Confirm</button>
 			</div>
 
 		</div>

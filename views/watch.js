@@ -82,7 +82,7 @@ router.get("/", async (req, res) => {
 							<h3>${f2.title || f2.name}</h3>
 							<button id="playButton"><i class="fas fa-play"></i></button>
 						</div>
-						<iframe id="playerMain" class="active" src="/watch/videos?id=${displayQuery}"></iframe>
+						<iframe id="playerMain" src="/watch/videos?id=${displayQuery}"></iframe>
 					</div>
 
 					<h3>Comments</h3>
