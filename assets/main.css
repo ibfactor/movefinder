@@ -1230,11 +1230,11 @@ a:not(#preferences_txt span a):hover {
 #comment button:hover {
 	opacity: 0.8;
 }
-#comment textarea:placeholder-shown + button {
+#comment textarea:placeholder-shown + button, #comment button[disabled] {
 	filter: brightness(0.8);
 	color: rgba(0, 0, 0, 0.5);
 }
-#comment textarea:placeholder-shown + button:hover {
+#comment textarea:placeholder-shown + button:hover, #comment button[disabled] {
 	opacity: 1;
 }
 #comment textarea:placeholder-shown ~ span {
@@ -1257,3 +1257,28 @@ a:not(#preferences_txt span a):hover {
 	font-size: 14px;
 	margin-top: 40px;
 }
+
+#comments {
+	margin-top: 40px;
+}
+#comments > div {
+	transition: 0.2s all;
+	border-radius: 5px;
+	padding: 10px;
+}
+#comments > div > img {
+	width: 50px;
+	display: inline-block;
+	position: absolute;
+}
+#comments > div > p {
+	margin-left: 60px;
+	font-size: 14px;
+	transition: 0.2s all;
+}
+#comments > div > p > span {
+	color: rgba(255, 255, 255, 0.5);
+	margin-left: 5px;
+}
+
+

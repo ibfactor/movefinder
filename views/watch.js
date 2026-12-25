@@ -95,6 +95,7 @@ router.get("/", async (req, res) => {
 							<span><span id="word_count">0</span>/150 words</span>
 						</div>
 						<p id="is_first">Be the first to comment on this video!</p>
+						<div id="comments"></div>
 					</div>
 				</div>
 

@@ -2,7 +2,7 @@ import conf from "../conf.json" with { type: "json" };
 import express from "express";
 import { Router } from "express";
 import { createHash } from "node:crypto";
-import db from "./db.js";
+import db, { posts_db } from "./db.js";
 
 const router = Router();
 router.use(express.json());
@@ -21,7 +21,7 @@ router.post("/add_comment", async (req, res) => {
 			const hashedPassword = createHash("sha256").update(password).digest("hex");
 			const actualPassword = user.value.password;
 
-			if (hashedPassword != actualPassword) {
+			if (hashedPassword != actualPassword || !text || !id) {
 				res.send({
 					success: false,
 					msg: "Incorrect email or password."
@@ -33,7 +33,7 @@ router.post("/add_comment", async (req, res) => {
 			const cdata = text.slice(0, 150);
 
 			await posts_db.set(["post", pid], {
-				"author": user.username,
+				"author": user.value.username,
 				"data": cdata,
 				"cmsc": id
 			});
@@ -43,7 +43,7 @@ router.post("/add_comment", async (req, res) => {
 
 			new_cmsc.push({
 				"pid": pid,
-				"author": user.username,
+				"author": user.value.username,
 				"data": cdata
 			});
 
@@ -51,7 +51,7 @@ router.post("/add_comment", async (req, res) => {
 
 			res.send({
 				success: true,
-				msg: bio.slice(0, 150)
+				msg: cdata
 			});
 		}
 	}
@@ -71,7 +71,7 @@ router.get("/comments", async (req, res) => {
 
 		res.send({
 			success: true,
-			msg: []
+			msg: (await posts_db.get(["comment_section", req.query.id])).value
 		});
 
 	}
