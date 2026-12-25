@@ -1168,3 +1168,15 @@ textarea.welcomer:focus + .textarea_options, .textarea_options:hover {
 	padding-bottom: 10px;
 }
 
+
+.bookmark-container {
+	overflow-x: scroll;
+	white-space: nowrap;
+}
+.bookmark-container .m-post {
+	width: 200px;
+	display: inline-block;
+	margin-right: 5px;
+}
+
+

@@ -28,11 +28,15 @@ router.get("/", (req, res) => res.send(`
 			<p class="welcomer">Welcome back to your profile! This is your own little place on the cloud where we track and store your favourite movies and TV shows.</p>
 			<p class="welcomer">You can come back to this place at any time.</p>
 			<br>
-			<h4 class="welcomer">About me</h4>
+			<h4 class="welcomer">About Me</h4>
 			<textarea maxlength="150" id="about_me" class="welcomer" placeholder="Click to start writing! (you can write multiple lines)"></textarea>
 			<div class="textarea_options welcomer"> <button id="saveBio"><i class="fas fa-floppy-disk"></i> Save</button> <button id="revert"><i class="fas fa-arrow-rotate-left"></i> Revert</button> <span><span id="word_count">0</span>/150 words</span></div>
 			<br><br>
 			<p class="welcomer">You like to watch... <span id="preferences_txt"></span></p>
+
+			<h4 class="welcomer">My List</h4>
+			<div class="welcomer bookmark-container" id="movie_bookmarks"></div>
+			<div class="welcomer bookmark-container" id="tv_bookmarks"></div>
 
 			<div id="search">
 			</div>

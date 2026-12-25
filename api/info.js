@@ -126,4 +126,64 @@ router.get("/search", async (req, res) => {
 	}
 });
 
+
+router.get("/movie_data_bulk", async (req, res) => {
+	try {
+
+		if (!req.query.id) return;
+
+		const ids = req.query.id.split(",");
+
+		const finalResp = [];
+		for (var i = 0; i < ids.length; i++) {
+			const f1 = await fetch("https://api.themoviedb.org/3/movie/" + ids[i] + "?api_key=" + conf.key);
+			const f2 = await f1.json();
+
+			finalResp.push(f2);
+		}
+
+		res.send({
+			success: true,
+			msg: finalResp
+		});
+
+	}
+	catch (err) {
+		res.send({
+			success: false,
+			msg: "An unexpected error occured, try again later."
+		});
+	}
+});
+
+
+router.get("/tv_data_bulk", async (req, res) => {
+	try {
+
+		if (!req.query.id) return;
+
+		const ids = req.query.id.split(",");
+
+		const finalResp = [];
+		for (var i = 0; i < ids.length; i++) {
+			const f1 = await fetch("https://api.themoviedb.org/3/tv/" + ids[i] + "?api_key=" + conf.key);
+			const f2 = await f1.json();
+
+			finalResp.push(f2);
+		}
+
+		res.send({
+			success: true,
+			msg: finalResp
+		});
+
+	}
+	catch (err) {
+		res.send({
+			success: false,
+			msg: "An unexpected error occured, try again later."
+		});
+	}
+});
+
 export default router;
