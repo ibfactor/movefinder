@@ -72,7 +72,7 @@ router.get("/", async (req, res) => {
 			</head>
 			<body>
 				<div id="head"><h1>${conf.site_name}</h1> <input type="text" placeholder="Look up your favourite movie..."> <i class="fas fa-search"></i></div>
-				${conf.nav_code.replace("<span>Home", "<span class=\"active\">Home")}
+				${navCode}
 
 				<div id="main">
 					<div class="player">
@@ -85,8 +85,17 @@ router.get("/", async (req, res) => {
 						<iframe id="playerMain" src="/watch/videos?id=${displayQuery}"></iframe>
 					</div>
 
-					<h3>Comments</h3>
-					<p>Coming soon!</p>
+					<h3 id="comment_heading">Comments</h3>
+					<div id="comments_box" data-id="${displayQuery}">
+						<p id="not_logged_in"><a href="#" id="clickToLogin">Log in</a> to join the conversation!</p>
+						<div id="comment">
+							<img>
+							<textarea placeholder="Type something here..." maxlength="150"></textarea>
+							<button><i class="fas fa-share"></i> Post</button>
+							<span><span id="word_count">0</span>/150 words</span>
+						</div>
+						<p id="is_first">Be the first to comment on this video!</p>
+					</div>
 				</div>
 
 				<div id="search">
@@ -158,6 +167,7 @@ router.get("/", async (req, res) => {
 				<script src="/assets/js/render.js"></script>
 				<script src="/assets/js/search.js"></script>
 				<script src="/assets/js/watch.js"></script>
+				<script src="/assets/js/comments.js"></script>
 			</body>
 		</html>
 	`);

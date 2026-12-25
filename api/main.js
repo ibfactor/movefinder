@@ -9,6 +9,7 @@ router.use(express.json());
 
 router.use("/account", (await import("./account.js")).default);
 router.use("/info", (await import("./info.js")).default);
+router.use("/posts", (await import("./posts.js")).default);
 
 const validateEmail = (email) => {
   return String(email)
