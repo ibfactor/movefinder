@@ -14,7 +14,10 @@ document.getElementById("playButton").addEventListener("click", () => {
 
 async function syncWatchHistory(id) {
 	let sfx = "movie";
-	if (id.startsWith("t")) sfx = "tv";
+	if (id.startsWith("t")) {
+		getWatchHistoryTV();
+		return;
+	}
 	const f1 = await fetch("/api/account/update_history_" + sfx, {
 		method: "POST",
 		headers: {
@@ -30,3 +33,4 @@ async function syncWatchHistory(id) {
 }
 
 syncWatchHistory(document.getElementById("comments_box").getAttribute("data-id"));
+

@@ -350,7 +350,7 @@ async function getTVData(id) {
 	}
 
 	document.querySelector("#details_popup .buttons > button").addEventListener("click", () => {
-		location.href = "/watch?id=m" + movie.id;
+		location.href = "/watch?id=t" + movie.id;
 	});
 
 	document.getElementById("containerOwner").scrollTo({
