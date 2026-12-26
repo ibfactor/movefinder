@@ -27,6 +27,28 @@ async function getWatchHistoryTV(id) {
 			document.getElementById("episode").innerHTML += `<option value="${i + 1}">Episode ${i + 1}</option>`;
 		}
 	});
+
+	const f1 = await fetch("/api/account/get_history_tv", {
+		method: "POST",
+		headers: {
+			"Content-Type": "application/json"
+		},
+		body: JSON.stringify({
+			email: localStorage.getItem("mf-username"),
+			password: localStorage.getItem("mf-password"),
+			id: id.slice(1)
+		})
+	});
+	const f2 = await f1.json();
+
+	if (f2.success) {
+		const se = f2.msg.split("~")[1];
+		const ep = f2.msg.split("~")[2];
+
+		document.getElementById("season").selectedIndex = Number(se - 1);
+		document.getElementById("season").dispatchEvent(new Event("change"));
+		document.getElementById("episode").selectedIndex = Number(ep - 1);
+	}
 }
 
 async function syncWatchHistory(id) {

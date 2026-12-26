@@ -340,4 +340,45 @@ router.post("/update_history_movie", async (req, res) => {
 
 
 
+router.post("/get_history_tv", async (req, res) => {
+	const { email, password, id } = req.body;
+	try {
+		const user = await db.get(["emails", email.toLowerCase().trim()]);
+		if (!user.value) {
+			res.send({
+				success: false,
+				msg: "Incorrect email or password."
+			});
+		}
+		else {
+			const hashedPassword = createHash("sha256").update(password).digest("hex");
+			const actualPassword = user.value.password;
+
+			if (hashedPassword != actualPassword) {
+				res.send({
+					success: false,
+					msg: "Incorrect email or password."
+				});
+				return;
+			}
+
+			user.value.watch_history_tv.forEach((item) => {
+				if (!item.startsWith(`${id}~`)) return;
+				res.send({
+					success: true,
+					msg: item
+				});
+			});
+		}
+	}
+	catch (err) {
+		res.send({
+			success: false,
+			msg: "An unexpected error occured, try again later."
+		});
+	}
+});
+
+
+
 export default router;
