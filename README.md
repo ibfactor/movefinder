@@ -16,7 +16,7 @@ All movie and TV data and images come from TMDb, while dicebear is used for prof
 - [ ] A personalised recommendation algorithm. MovieFinder already saves your likes, just need to make use of them.
 - [ ] Public profiles
 - [ ] Direct messages between users
-- [ ] Comments on individual titles
+- [x] Comments on individual titles (implemented)
 - [ ] Site-wide chat
 - [ ] A leaderboard
 
