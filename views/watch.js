@@ -85,6 +85,12 @@ router.get("/", async (req, res) => {
 						<iframe id="playerMain" src="/watch/videos?id=${displayQuery}"></iframe>
 					</div>
 
+					<div id="episode_selector">
+						<h3>Select Episode (to track)</h3>
+						<select id="season"></select>
+						<select id="episode"></select>
+					</div>
+
 					<h3 id="comment_heading">Comments</h3>
 					<div id="comments_box" data-id="${displayQuery}">
 						<p id="not_logged_in"><a href="#" id="clickToLogin">Log in</a> to join the conversation!</p>
@@ -162,6 +168,7 @@ router.get("/", async (req, res) => {
 					<p>Your preferences have been updated! (can be modified in your profile)</p>
 				</div>
 
+				<script>const seasonsData = ${ JSON.stringify(f2.seasons) };</script>
 				<script src="/assets/js/nav.js"></script>
 				<script src="/assets/js/login.js"></script>
 				<script src="/assets/js/poster_expand.js"></script>

@@ -71,7 +71,7 @@ router.get("/comments", async (req, res) => {
 
 		res.send({
 			success: true,
-			msg: (await posts_db.get(["comment_section", req.query.id])).value
+			msg: (await posts_db.get(["comment_section", req.query.id])).value || []
 		});
 
 	}
