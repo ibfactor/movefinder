@@ -10,3 +10,23 @@ document.getElementById("playButton").addEventListener("click", () => {
 		document.getElementById("playerMain").classList.add("active");
 	}, 1000);
 });
+
+
+async function syncWatchHistory(id) {
+	let sfx = "movie";
+	if (id.startsWith("t")) sfx = "tv";
+	const f1 = await fetch("/api/account/update_history_" + sfx, {
+		method: "POST",
+		headers: {
+			"Content-Type": "application/json"
+		},
+		body: JSON.stringify({
+			email: localStorage.getItem("mf-username"),
+			password: localStorage.getItem("mf-password"),
+			id: id.slice(1)
+		})
+	});
+	const f2 = await f1.json();
+}
+
+syncWatchHistory(document.getElementById("comments_box").getAttribute("data-id"));

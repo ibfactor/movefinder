@@ -70,6 +70,35 @@ async function getMovieBookmarks(list) {
 	}
 }
 
+
+async function getMovieWatchHistory(list) {
+	list.reverse();
+
+	const f1 = await fetch("/api/info/movie_data_bulk?id=" + encodeURIComponent(list.toString()));
+	const f2 = await f1.json();
+
+	document.getElementById("movie_watch_history").innerHTML = "";
+
+	if (f2.success) {
+		f2.msg.forEach((item) => {
+			document.getElementById("movie_watch_history").innerHTML +=
+				`
+					<div class="m-post" data-id="${item.id}" onclick="getMovieData('${item.id}');" data-type="m">
+						<div class="tools">
+							<p></p>
+							<p>${item.title}</p>
+							<button> <i class="fas fa-play"></i>&nbsp;&nbsp;Play</button>
+							<button> <i class="far fa-bookmark"></i> </button>
+							<button> <i class="fas fa-chevron-down"></i> </button>
+						</div>
+						<div class="bg" style="background-image:url(https://image.tmdb.org/t/p/w500${item.poster_path});"></div>
+					</div>
+				`
+			;
+		});
+	}
+}
+
 async function getTVBookmarks(list) {
 	const f1 = await fetch("/api/info/tv_data_bulk?id=" + encodeURIComponent(list.toString()));
 	const f2 = await f1.json();
@@ -176,6 +205,7 @@ async function getAccountDetails() {
 
 	if (f2.msg.bookmarks) getMovieBookmarks(f2.msg.bookmarks);
 	if (f2.msg.bookmarks_tv) getTVBookmarks(f2.msg.bookmarks_tv);
+	if (f2.msg.watch_history_movie) getMovieWatchHistory(f2.msg.watch_history_movie);
 }
 
 document.getElementById("cancelDeletion").addEventListener("click", () => {

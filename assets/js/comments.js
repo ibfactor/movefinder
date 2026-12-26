@@ -81,6 +81,8 @@ async function fetchComments() {
 	document.getElementById("comments").style.display = "block";
 	document.getElementById("comments").innerHTML = "";
 
+	f2.msg.reverse();
+
 	f2.msg.forEach((item) => {
 		document.getElementById("comments").innerHTML +=
 			`<div>

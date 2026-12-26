@@ -291,4 +291,53 @@ router.post("/remove_preference", async (req, res) => {
 
 
 
+router.post("/update_history_movie", async (req, res) => {
+	const { email, password, id } = req.body;
+	try {
+		const user = await db.get(["emails", email.toLowerCase().trim()]);
+		if (!user.value) {
+			res.send({
+				success: false,
+				msg: "Incorrect email or password."
+			});
+		}
+		else {
+			const hashedPassword = createHash("sha256").update(password).digest("hex");
+			const actualPassword = user.value.password;
+
+			if (hashedPassword != actualPassword) {
+				res.send({
+					success: false,
+					msg: "Incorrect email or password."
+				});
+				return;
+			}
+
+			const new_val = user.value;
+
+
+			if (new_val["watch_history_movie"].includes(id)) {
+				new_val["watch_history_movie"] = new_val["watch_history_movie"].filter(e => e != id);
+			}
+
+			new_val["watch_history_movie"].push(id);
+
+			await db.set(["emails", email.toLowerCase().trim()], new_val);
+
+			res.send({
+				success: true,
+				msg: true
+			});
+		}
+	}
+	catch (err) {
+		res.send({
+			success: false,
+			msg: "An unexpected error occured, try again later."
+		});
+	}
+});
+
+
+
 export default router;

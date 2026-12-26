@@ -37,6 +37,10 @@ router.get("/", (req, res) => res.send(`
 			<h4 class="welcomer">My List</h4>
 			<div class="welcomer bookmark-container" id="movie_bookmarks"></div>
 			<div class="welcomer bookmark-container" id="tv_bookmarks"></div>
+			<br>
+			<h4 class="welcomer">Continue Watching</h4>
+			<div class="welcomer bookmark-container" id="movie_watch_history"></div>
+			<div class="welcomer bookmark-container" id="tv_watch_history"></div>
 
 			<div id="search">
 			</div>

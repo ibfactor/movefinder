@@ -1264,7 +1264,7 @@ a:not(#preferences_txt span a):hover {
 #comments > div {
 	transition: 0.2s all;
 	border-radius: 5px;
-	padding: 10px;
+	padding: 5px;
 }
 #comments > div > img {
 	width: 50px;
