@@ -42,12 +42,66 @@ async function getWatchHistoryTV(id) {
 	const f2 = await f1.json();
 
 	if (f2.success) {
-		const se = f2.msg.split("~")[1];
-		const ep = f2.msg.split("~")[2];
+		if (f2.msg) {
+			const se = f2.msg.split("~")[1];
+			const ep = f2.msg.split("~")[2];
 
-		document.getElementById("season").selectedIndex = Number(se - 1);
-		document.getElementById("season").dispatchEvent(new Event("change"));
-		document.getElementById("episode").selectedIndex = Number(ep - 1);
+			document.getElementById("season").selectedIndex = Number(se - 1);
+			document.getElementById("season").dispatchEvent(new Event("change"));
+			document.getElementById("episode").selectedIndex = Number(ep - 1);
+		}
+		else {
+
+			const f1 = await fetch("/api/account/set_history_tv", {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json"
+				},
+				body: JSON.stringify({
+					email: localStorage.getItem("mf-username"),
+					password: localStorage.getItem("mf-password"),
+					id: id.slice(1),
+					se: "1",
+					ep: "1"
+				})
+			});
+
+			const f2 = await f1.json();
+
+		}
+
+		document.getElementById("season").addEventListener("change", async () => {
+			const f1 = await fetch("/api/account/set_history_tv", {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json"
+				},
+				body: JSON.stringify({
+					email: localStorage.getItem("mf-username"),
+					password: localStorage.getItem("mf-password"),
+					id: id.slice(1),
+					se: document.getElementById("season").value.split("~")[0],
+					ep: document.getElementById("episode").value
+				})
+			});
+		});
+
+		document.getElementById("episode").addEventListener("change", async () => {
+			const f1 = await fetch("/api/account/set_history_tv", {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json"
+				},
+				body: JSON.stringify({
+					email: localStorage.getItem("mf-username"),
+					password: localStorage.getItem("mf-password"),
+					id: id.slice(1),
+					se: document.getElementById("season").value.split("~")[0],
+					ep: document.getElementById("episode").value
+				})
+			});
+		});
+
 	}
 }
 

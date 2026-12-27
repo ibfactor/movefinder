@@ -362,12 +362,69 @@ router.post("/get_history_tv", async (req, res) => {
 				return;
 			}
 
+			let found = false;
 			user.value.watch_history_tv.forEach((item) => {
+				if (found) return;
 				if (!item.startsWith(`${id}~`)) return;
+
+				found = true;
 				res.send({
 					success: true,
 					msg: item
 				});
+			});
+
+			if (!found) {
+				res.send({
+					success: true,
+					msg: false
+				});
+			}
+		}
+	}
+	catch (err) {
+		res.send({
+			success: false,
+			msg: "An unexpected error occured, try again later."
+		});
+	}
+});
+
+
+router.post("/set_history_tv", async (req, res) => {
+	const { email, password, id, se, ep } = req.body;
+	try {
+		const user = await db.get(["emails", email.toLowerCase().trim()]);
+		if (!user.value || !id || !se || !ep) {
+			res.send({
+				success: false,
+				msg: "Incorrect email or password."
+			});
+		}
+		else {
+			const hashedPassword = createHash("sha256").update(password).digest("hex");
+			const actualPassword = user.value.password;
+
+			if (hashedPassword != actualPassword) {
+				res.send({
+					success: false,
+					msg: "Incorrect email or password."
+				});
+				return;
+			}
+
+			const new_val = user.value;
+
+
+			new_val["watch_history_tv"] = new_val["watch_history_tv"].filter(e => !e.includes(id + "~"));
+
+			new_val["watch_history_tv"].push([id, se, ep].join("~"));
+
+			await db.set(["emails", email.toLowerCase().trim()], new_val);
+
+			res.send({
+				success: true,
+				msg: true
 			});
 		}
 	}
