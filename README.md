@@ -11,12 +11,26 @@ MovieFinder was built to make it easier to pick something to watch. Open a serie
 Node.js and Express render the pages while Valkeyrie stores the account data.
 All movie and TV data and images come from TMDb, while dicebear is used for profile avatars.
 
+## Current Features
+- Browse movies, TV shows, and anime
+- Real time search with keyboard navigation
+- Movie/TV show/anime details
+- Trailer and clips
+- Movie collections and similar titles
+- A countdown for the air date of the next episode (of an ongoing series)
+- Account registration and login
+- Editable profiles with auto generated PFPs
+- Bookmarking movies and series
+- Liking titles and managing ranked preferences
+- Movie and TV watch history
+- Season and episode progress tracking
+- Comments on individual titles
+
 ## Planned features
 
 - [ ] A personalised recommendation algorithm. MovieFinder already saves your likes, just need to make use of them.
 - [ ] Public profiles
 - [ ] Direct messages between users
-- [x] Comments on individual titles (implemented)
 - [ ] Site-wide chat
 - [ ] A leaderboard
 
